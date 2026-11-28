@@ -1,0 +1,54 @@
+# ==== ビルド・キャッシュ ====
+.pio/
+__pycache__/
+*.pyc
+*.exe
+node_modules/
+tmp/
+
+# ==== 資格情報・機器ダンプ（絶対に公開しない） ====
+firmware/wireless_probe/include/wifi_credentials.h
+firmware/wireless_probe/include/ap_credentials.h
+output/wireless/device-backups/
+.env*
+
+# ==== エディタ・ツール設定 ====
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ==== KiCad の自動生成物 ====
+.history/
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+
+# ==== 大容量・再生成できる出力（ローカルには残す） ====
+output/*
+!output/README.md
+!output/shibasai2026/
+*.gcode
+
+# 第三者のCADモデル原本（大容量・再配布しない）
+hardware/library/vendor/
+
+# ==== 作業記録・レビュー・下書き（ローカルには残す） ====
+docs/reviews/
+docs/archive/
+docs/portfolio/
+audit/screenshots/
+audit/preorder-*/
+audit/puredata-reference/
+audit/*.md
+audit/*.json
+hardware/shibasai2026/folder-migration.json
+tools/maintenance/
+
+# ==== 公開リポジトリから外す第三者・未使用素材 ====
+# Seeed の XIAO STEP は再配布条件が不明（hardware/library/README.md の手順で再生成）
+hardware/shibasai2026/kicad/models/xiao-official.step
+hardware/shibasai2026/kicad/verification/board-for-fusion.step
+# 実行時に使っていない元録音（出典の記録なし）
+web/assets/pingpong-user/

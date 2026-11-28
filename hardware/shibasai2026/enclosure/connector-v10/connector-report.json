@@ -1,0 +1,33 @@
+[
+  {
+    "document": "中央S3_104303_コネクター適合_v10",
+    "rear_wall_mm": 2.4,
+    "MIC_bore_print_mm": 16.4,
+    "MIC_thread_source": "M16x1",
+    "DC_hole_print_diameter_flats_mm": [
+      8.4,
+      7.2
+    ],
+    "DC_source_nominal_diameter_flats_mm": [
+      8.2,
+      7.0
+    ],
+    "connector_models": "Dimensional reference, NOT manufacturer CAD. MIC nut thickness and axial assignment approximate; DC lug placements approximate",
+    "physical_fit": "NOT TESTED",
+    "timeline_errors": []
+  },
+  {
+    "document": "キューブ土台_OS2020_コネクター適合_v8",
+    "rear_wall_mm": 2.4,
+    "MIC_bore_print_mm": 16.4,
+    "MIC_thread_source": "M16x1",
+    "DC_hole_print_diameter_flats_mm": null,
+    "DC_source_nominal_diameter_flats_mm": [
+      8.2,
+      7.0
+    ],
+    "connector_models": "Dimensional reference, NOT manufacturer CAD. MIC nut thickness and axial assignment approximate; DC lug placements approximate",
+    "physical_fit": "NOT TESTED",
+    "timeline_errors": []
+  }
+]

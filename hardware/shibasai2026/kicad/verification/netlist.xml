@@ -1,0 +1,823 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>C:\project\solo_project\2026\Ping\hardware\shibasai2026\kicad\shibasai_104303.kicad_sch</source>
+    <date>2026-10-15T16:18:27</date>
+    <tool>Eeschema 10.0.2</tool>
+    <textvar name="ASSEMBLY_ONLY">NOT FOR FABRICATION</textvar>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Shibasai 2026 - AZ0526 assembly</title>
+        <company/>
+        <rev>K3</rev>
+        <date>2026-10-15</date>
+        <source>shibasai_104303.kicad_sch</source>
+        <comment number="1" value="Existing universal board; no Gerber order"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>16PX47MEFC5X11 / 47uF 16V</value>
+      <footprint>Shibasai:Cbulk</footprint>
+      <datasheet>https://akizukidenshi.com/catalog/g/g110270/</datasheet>
+      <fields>
+        <field name="Manufacturer">Rubycon</field>
+        <field name="MPN">16PX47MEFC5X11</field>
+        <field name="Footprint">Shibasai:Cbulk</field>
+        <field name="Datasheet">https://akizukidenshi.com/catalog/g/g110270/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="C_Polarized" description=""/>
+      <property name="Manufacturer" value="Rubycon"/>
+      <property name="MPN" value="16PX47MEFC5X11"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a5982be-d072-5dc9-965d-796d48b58310</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>LEFT LED 114742</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="LED_External" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ec71883b-4a90-5b75-a819-d6e24435669a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>RIGHT LED 114742</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="LED_External" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>48a0f741-cfe5-5d69-9f7c-fcb4d5391c05</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F1">
+      <value>MF-R050</value>
+      <footprint>Shibasai:PTC_MF_R050</footprint>
+      <datasheet>https://akizukidenshi.com/catalog/g/g112628/</datasheet>
+      <fields>
+        <field name="Manufacturer">Bourns</field>
+        <field name="MPN">MF-R050</field>
+        <field name="Footprint">Shibasai:PTC_MF_R050</field>
+        <field name="Datasheet">https://akizukidenshi.com/catalog/g/g112628/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="PTC" description=""/>
+      <property name="Manufacturer" value="Bourns"/>
+      <property name="MPN" value="MF-R050"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>87f879c5-bc2d-53bc-9cf7-e6a5f31c608e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>DC 5V / center +</value>
+      <footprint>Shibasai:DC_FLYING_LEADS</footprint>
+      <fields>
+        <field name="Footprint">Shibasai:DC_FLYING_LEADS</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="WirePair" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef6a4d26-37ad-5a2e-ac9b-9835ccd4e5c9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>TO LEFT LED</value>
+      <footprint>Shibasai:LEFT_FLYING_LEADS</footprint>
+      <fields>
+        <field name="Footprint">Shibasai:LEFT_FLYING_LEADS</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="WirePair" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4d245402-d0ba-5e45-9ee5-8eb5d4b62cd7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>TO RIGHT LED</value>
+      <footprint>Shibasai:RIGHT_FLYING_LEADS</footprint>
+      <fields>
+        <field name="Footprint">Shibasai:RIGHT_FLYING_LEADS</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="WirePair" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>58cd3903-770c-5bd5-8528-634f8f06f7f4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>CF25J220RB / 220R</value>
+      <footprint>Shibasai:R1_220R</footprint>
+      <datasheet>https://akizukidenshi.com/catalog/g/g125221/</datasheet>
+      <fields>
+        <field name="Manufacturer">FAITHFUL LINK</field>
+        <field name="MPN">CF25J220RB</field>
+        <field name="Footprint">Shibasai:R1_220R</field>
+        <field name="Datasheet">https://akizukidenshi.com/catalog/g/g125221/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="R" description=""/>
+      <property name="Manufacturer" value="FAITHFUL LINK"/>
+      <property name="MPN" value="CF25J220RB"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fdd1f7fe-83ce-519a-b2d0-fb9098124e18</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>CF25J220RB / 220R</value>
+      <footprint>Shibasai:R2_220R</footprint>
+      <datasheet>https://akizukidenshi.com/catalog/g/g125221/</datasheet>
+      <fields>
+        <field name="Manufacturer">FAITHFUL LINK</field>
+        <field name="MPN">CF25J220RB</field>
+        <field name="Footprint">Shibasai:R2_220R</field>
+        <field name="Datasheet">https://akizukidenshi.com/catalog/g/g125221/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="R" description=""/>
+      <property name="Manufacturer" value="FAITHFUL LINK"/>
+      <property name="MPN" value="CF25J220RB"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>462f748a-024e-5048-990f-ad3dd98d2ae8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>XIAO ESP32S3 / USB power</value>
+      <footprint>Shibasai:XIAO_ESP32S3</footprint>
+      <datasheet>https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/</datasheet>
+      <fields>
+        <field name="Manufacturer">Seeed Studio</field>
+        <field name="MPN">XIAO ESP32S3</field>
+        <field name="Footprint">Shibasai:XIAO_ESP32S3</field>
+        <field name="Datasheet">https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="XIAO_ESP32S3_USB" description=""/>
+      <property name="Manufacturer" value="Seeed Studio"/>
+      <property name="MPN" value="XIAO ESP32S3"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eaacc294-1ee5-5cc4-aaa8-84328eedca1d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="14"/>
+            <pin num="12"/>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="13"/>
+            <pin num="2"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>5648 LEFT</value>
+      <footprint>Shibasai:5648_LEFT</footprint>
+      <datasheet>https://www.adafruit.com/product/5648</datasheet>
+      <fields>
+        <field name="Manufacturer">Adafruit</field>
+        <field name="MPN">5648</field>
+        <field name="Footprint">Shibasai:5648_LEFT</field>
+        <field name="Datasheet">https://www.adafruit.com/product/5648</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="Adafruit_5648_JP3" description=""/>
+      <property name="Manufacturer" value="Adafruit"/>
+      <property name="MPN" value="5648"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9073031f-f0c5-5b36-8ad8-6669dd4c2146</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>5648 RIGHT</value>
+      <footprint>Shibasai:5648_RIGHT</footprint>
+      <datasheet>https://www.adafruit.com/product/5648</datasheet>
+      <fields>
+        <field name="Manufacturer">Adafruit</field>
+        <field name="MPN">5648</field>
+        <field name="Footprint">Shibasai:5648_RIGHT</field>
+        <field name="Datasheet">https://www.adafruit.com/product/5648</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="Adafruit_5648_JP3" description=""/>
+      <property name="Manufacturer" value="Adafruit"/>
+      <property name="MPN" value="5648"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fa4b351b-b50f-5f6b-94fb-777d40e32875</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="W1">
+      <value>PT15 -&gt; J15</value>
+      <footprint>Shibasai:WIRE_W1</footprint>
+      <fields>
+        <field name="Footprint">Shibasai:WIRE_W1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="Insulated_Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <jumper_pin_groups>
+        <group>
+          <pin>1</pin>
+          <pin>2</pin>
+        </group>
+      </jumper_pin_groups>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>20a45488-cf09-5c4b-b677-ded05d323b87</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="W2">
+      <value>PT16 -&gt; E15</value>
+      <footprint>Shibasai:WIRE_W2</footprint>
+      <fields>
+        <field name="Footprint">Shibasai:WIRE_W2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="Insulated_Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <jumper_pin_groups>
+        <group>
+          <pin>1</pin>
+          <pin>2</pin>
+        </group>
+      </jumper_pin_groups>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bcc47cf9-9d3b-5896-9806-981a2db8921f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="W3">
+      <value>PT24 -&gt; J24</value>
+      <footprint>Shibasai:WIRE_W3</footprint>
+      <fields>
+        <field name="Footprint">Shibasai:WIRE_W3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="Insulated_Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <jumper_pin_groups>
+        <group>
+          <pin>1</pin>
+          <pin>2</pin>
+        </group>
+      </jumper_pin_groups>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>24e83c6c-bbcd-5875-97b1-90db1df04b3f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="W4">
+      <value>PT27 -&gt; E24</value>
+      <footprint>Shibasai:WIRE_W4</footprint>
+      <fields>
+        <field name="Footprint">Shibasai:WIRE_W4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="Insulated_Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <jumper_pin_groups>
+        <group>
+          <pin>1</pin>
+          <pin>2</pin>
+        </group>
+      </jumper_pin_groups>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e8b10eb6-cb75-52b1-b029-38adb3604a00</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="W5">
+      <value>NT3 -&gt; J2</value>
+      <footprint>Shibasai:WIRE_W5</footprint>
+      <fields>
+        <field name="Footprint">Shibasai:WIRE_W5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="Insulated_Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <jumper_pin_groups>
+        <group>
+          <pin>1</pin>
+          <pin>2</pin>
+        </group>
+      </jumper_pin_groups>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>95039057-e4fc-5a97-937b-9514198af155</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="W6">
+      <value>NT23 -&gt; J23</value>
+      <footprint>Shibasai:WIRE_W6</footprint>
+      <fields>
+        <field name="Footprint">Shibasai:WIRE_W6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="Insulated_Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <jumper_pin_groups>
+        <group>
+          <pin>1</pin>
+          <pin>2</pin>
+        </group>
+      </jumper_pin_groups>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fcb68f9c-4f1a-5e11-bbfa-fe6e30961ad3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="W7">
+      <value>NT28 -&gt; E23</value>
+      <footprint>Shibasai:WIRE_W7</footprint>
+      <fields>
+        <field name="Footprint">Shibasai:WIRE_W7</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="Insulated_Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <jumper_pin_groups>
+        <group>
+          <pin>1</pin>
+          <pin>2</pin>
+        </group>
+      </jumper_pin_groups>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3e0e42ce-4098-57d6-90dc-c9651fcf33c6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="W8">
+      <value>A2 -&gt; F25</value>
+      <footprint>Shibasai:WIRE_W8</footprint>
+      <fields>
+        <field name="Footprint">Shibasai:WIRE_W8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="Insulated_Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <jumper_pin_groups>
+        <group>
+          <pin>1</pin>
+          <pin>2</pin>
+        </group>
+      </jumper_pin_groups>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a74fcc22-9575-5e5b-8b1e-4c59289bc4cc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="W9">
+      <value>A4 -&gt; E25</value>
+      <footprint>Shibasai:WIRE_W9</footprint>
+      <fields>
+        <field name="Footprint">Shibasai:WIRE_W9</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Shibasai" part="Insulated_Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="shibasai_104303.kicad_sch"/>
+      <jumper_pin_groups>
+        <group>
+          <pin>1</pin>
+          <pin>2</pin>
+        </group>
+      </jumper_pin_groups>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>85e431e5-3727-537a-8a90-29643f122521</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Shibasai" part="Adafruit_5648_JP3">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Adafruit_5648_JP3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="V+" type="power_in"/>
+        <pin num="3" name="In" type="input"/>
+        <pin num="4" name="Out_SWITCHED" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Shibasai" part="C_Polarized">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Shibasai" part="Insulated_Wire">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Insulated_Wire</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Shibasai" part="LED_External">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LED_External</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Shibasai" part="PTC">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">PTC</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Shibasai" part="R">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Shibasai" part="WirePair">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">WirePair</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Shibasai" part="XIAO_ESP32S3_USB">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">XIAO_ESP32S3_USB</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="D0" type="passive"/>
+        <pin num="2" name="D1_GPIO2" type="output"/>
+        <pin num="3" name="D2" type="passive"/>
+        <pin num="4" name="D3_GPIO4" type="output"/>
+        <pin num="5" name="D4" type="passive"/>
+        <pin num="6" name="D5" type="passive"/>
+        <pin num="7" name="D6" type="passive"/>
+        <pin num="8" name="D7" type="passive"/>
+        <pin num="9" name="D8" type="passive"/>
+        <pin num="10" name="D9" type="passive"/>
+        <pin num="11" name="D10" type="passive"/>
+        <pin num="12" name="3V3" type="passive"/>
+        <pin num="13" name="GND" type="power_in"/>
+        <pin num="14" name="5V_USB" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Shibasai">
+      <uri>${KIPRJMOD}/Shibasai.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/+5V_IN" class="Default">
+      <node ref="F1" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="+_1" pintype="passive"/>
+    </net>
+    <net code="2" name="/+5V_LED" class="Default">
+      <node ref="C1" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="F1" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="V+_2" pintype="power_in"/>
+      <node ref="U3" pin="2" pinfunction="V+_2" pintype="power_in"/>
+      <node ref="W1" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="W1" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="W2" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="W2" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="W3" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="W3" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="W4" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="W4" pin="2" pinfunction="~_2" pintype="passive"/>
+    </net>
+    <net code="3" name="/GND" class="Default">
+      <node ref="C1" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="GND_13" pintype="power_in"/>
+      <node ref="U2" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="U3" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="W5" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="W5" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="W6" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="W6" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="W7" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="W7" pin="2" pinfunction="~_2" pintype="passive"/>
+    </net>
+    <net code="4" name="/LEFT_IN" class="Default">
+      <node ref="U1" pin="2" pinfunction="D1_GPIO2_2" pintype="output"/>
+      <node ref="U2" pin="3" pinfunction="In_3" pintype="input"/>
+      <node ref="W8" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="W8" pin="2" pinfunction="~_2" pintype="passive"/>
+    </net>
+    <net code="5" name="/LEFT_LED+" class="Default">
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="R1" pin="2" pinfunction="~_2" pintype="passive"/>
+    </net>
+    <net code="6" name="/LEFT_RETURN" class="Default">
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="Out_SWITCHED_4" pintype="passive"/>
+    </net>
+    <net code="7" name="/RIGHT_IN" class="Default">
+      <node ref="U1" pin="4" pinfunction="D3_GPIO4_4" pintype="output"/>
+      <node ref="U3" pin="3" pinfunction="In_3" pintype="input"/>
+      <node ref="W9" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="W9" pin="2" pinfunction="~_2" pintype="passive"/>
+    </net>
+    <net code="8" name="/RIGHT_LED+" class="Default">
+      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="R2" pin="2" pinfunction="~_2" pintype="passive"/>
+    </net>
+    <net code="9" name="/RIGHT_RETURN" class="Default">
+      <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="Out_SWITCHED_4" pintype="passive"/>
+    </net>
+    <net code="10" name="unconnected-(U1-3V3-Pad12)" class="Default">
+      <node ref="U1" pin="12" pinfunction="3V3_12" pintype="passive+no_connect"/>
+    </net>
+    <net code="11" name="unconnected-(U1-5V_USB-Pad14)" class="Default">
+      <node ref="U1" pin="14" pinfunction="5V_USB_14" pintype="passive+no_connect"/>
+    </net>
+    <net code="12" name="unconnected-(U1-D0-Pad1)" class="Default">
+      <node ref="U1" pin="1" pinfunction="D0_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="13" name="unconnected-(U1-D2-Pad3)" class="Default">
+      <node ref="U1" pin="3" pinfunction="D2_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="14" name="unconnected-(U1-D4-Pad5)" class="Default">
+      <node ref="U1" pin="5" pinfunction="D4_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="15" name="unconnected-(U1-D5-Pad6)" class="Default">
+      <node ref="U1" pin="6" pinfunction="D5_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="16" name="unconnected-(U1-D6-Pad7)" class="Default">
+      <node ref="U1" pin="7" pinfunction="D6_7" pintype="passive+no_connect"/>
+    </net>
+    <net code="17" name="unconnected-(U1-D7-Pad8)" class="Default">
+      <node ref="U1" pin="8" pinfunction="D7_8" pintype="passive+no_connect"/>
+    </net>
+    <net code="18" name="unconnected-(U1-D8-Pad9)" class="Default">
+      <node ref="U1" pin="9" pinfunction="D8_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="19" name="unconnected-(U1-D9-Pad10)" class="Default">
+      <node ref="U1" pin="10" pinfunction="D9_10" pintype="passive+no_connect"/>
+    </net>
+    <net code="20" name="unconnected-(U1-D10-Pad11)" class="Default">
+      <node ref="U1" pin="11" pinfunction="D10_11" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

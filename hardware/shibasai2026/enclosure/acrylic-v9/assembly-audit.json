@@ -1,0 +1,39 @@
+{
+  "document": "キューブ土台_無加工アクリル100角_v9",
+  "cloud_folder": "ping-pong/芝祭2026",
+  "sheet_count_per_cube": 5,
+  "sheet_nominal_mm": [
+    100,
+    100,
+    2
+  ],
+  "cover_outer_mm": [
+    104,
+    100,
+    102
+  ],
+  "cover_inner_xy_mm": [
+    100,
+    96
+  ],
+  "side_bottom_step_mm": 2,
+  "lip_outer_xy_mm": [
+    99.4,
+    95.4
+  ],
+  "nominal_clearance_per_side_mm": 0.3,
+  "unchanged_base": "connector-v10/01_Cube_base_DIRECT_TRIAL_PRINT_TWO.stl",
+  "deck_size_mm": [
+    116,
+    116,
+    7
+  ],
+  "interference_pairs": 123,
+  "collisions": [],
+  "probes": "PASS",
+  "timeline_errors": [],
+  "physical_fit": "NOT TESTED",
+  "bond_strength": "NOT TESTED",
+  "panel_geometry": "Five separate exact nominal sheets; 98mm vertical corner overlap; 2mm top edge bonding",
+  "joint_note": "Zero glue-line nominal reference. Real edge gaps, thickness and square must be checked before bonding."
+}

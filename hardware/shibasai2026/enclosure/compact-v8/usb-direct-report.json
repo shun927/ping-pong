@@ -1,0 +1,69 @@
+{
+  "document": "中央S3_104303_小型_USB直結_v8",
+  "folder": "ping-pong/芝祭2026",
+  "parts": [
+    {
+      "name": "01_Control_body_USB_DIRECT_TRIAL",
+      "size_mm": [
+        110.0,
+        100.0,
+        37.0
+      ],
+      "triangles": 1940
+    },
+    {
+      "name": "02_Control_lid",
+      "size_mm": [
+        110.0,
+        100.0,
+        3.0000000000000004
+      ],
+      "triangles": 300
+    },
+    {
+      "name": "03_PCB_horizontal_retainer_PRINT_TWO",
+      "size_mm": [
+        80.8,
+        9.2,
+        2.4
+      ],
+      "triangles": 156
+    },
+    {
+      "name": "05_USB_fit_coupon_TRIAL",
+      "size_mm": [
+        50.0,
+        36.0,
+        2.4
+      ],
+      "triangles": 32
+    }
+  ],
+  "KiCad_revision": "K3",
+  "pcb_bounds_box_mm": [
+    [
+      4.5,
+      19,
+      11
+    ],
+    [
+      84.5,
+      69,
+      12.6
+    ]
+  ],
+  "USB_front_box_X_mm": 3.23202,
+  "USB_wall_inner_gap_mm": 0.83202,
+  "USB_opening_center_YZ_mm": [
+    42.73,
+    25.95
+  ],
+  "USB_opening_WH_mm": [
+    16,
+    12
+  ],
+  "USB_extension": false,
+  "LED_ports": "panel mounted, six internal leads including DC",
+  "timeline_errors": [],
+  "physical_fit_test": "NOT DONE"
+}

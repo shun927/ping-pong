@@ -1,0 +1,364 @@
+    :root {
+      --page-width: 1120px;
+      --control-width: 560px;
+      --line: #1d1d1d;
+      --line-strong: #3a3a3a;
+      --text-dim: #737373;
+      --text-muted: #686868;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 24px 96px;
+      overflow-x: hidden;
+    }
+
+    .performance-stage {
+      width: min(100%, var(--page-width));
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(34px, 5vh, 64px) 0 clamp(42px, 7vh, 78px);
+    }
+    
+    .phase-display {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 300;
+      margin-bottom: clamp(26px, 4vh, 48px);
+      color: #fff;
+      letter-spacing: 0.6em;
+      text-indent: 0.6em;
+    }
+    
+    .led-container {
+      display: flex;
+      justify-content: space-between;
+      width: min(760px, calc(100vw - 72px));
+      gap: clamp(120px, 24vw, 520px);
+      margin: clamp(44px, 7vh, 72px) 0 clamp(42px, 7vh, 78px);
+    }
+    
+    .led-box {
+      text-align: center;
+      width: 112px;
+      flex: 0 0 112px;
+    }
+    
+    .led-label {
+      font-size: 0.68rem;
+      opacity: 0.5;
+      margin-bottom: 18px;
+      letter-spacing: 0.3em;
+      text-indent: 0.3em;
+    }
+    
+    .led {
+      width: 64px;
+      height: 64px;
+      background: #0a0a0a;
+      border: 1px solid #292929;
+      transition: none;
+      margin: 0 auto;
+    }
+    
+    .led.on {
+      background: #fff;
+      border-color: #fff;
+      box-shadow: 0 0 54px rgba(255,255,255,0.9), 0 0 110px rgba(255,255,255,0.38);
+    }
+    
+    .freq-display {
+      margin-top: 25px;
+      font-size: 0.63rem;
+      opacity: 0.38;
+      letter-spacing: 0.15em;
+      white-space: nowrap;
+    }
+    
+    .sound-indicator {
+      margin-top: 15px;
+      font-size: 0.6rem;
+      opacity: 0.22;
+      letter-spacing: 0.2em;
+    }
+    
+    .sound-indicator.active {
+      opacity: 1;
+      color: #fff;
+    }
+    
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: clamp(28px, 5vh, 56px);
+      width: 100%;
+      max-width: var(--control-width);
+    }
+    
+    .phase-buttons {
+      display: flex;
+      gap: 1px;
+    }
+
+    .sound-lab {
+      border: 1px solid var(--line);
+      padding: 24px;
+      background: #020202;
+    }
+
+    .section-label {
+      margin-bottom: 16px;
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      letter-spacing: 0.2em;
+    }
+
+    .sound-buttons,
+    .preview-buttons {
+      display: flex;
+      gap: 1px;
+    }
+
+    .preview-buttons {
+      margin-top: 18px;
+    }
+
+    .transport-buttons {
+      display: flex;
+      gap: 1px;
+    }
+
+    .transport-buttons button {
+      padding: 12px 8px;
+      font-size: 0.62rem;
+    }
+
+    .light-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.7rem;
+    }
+
+    .light-controls input {
+      width: 72px;
+      padding: 10px 6px;
+      border: 1px solid var(--line-strong);
+      background: #111;
+      color: #fff;
+      font: inherit;
+    }
+
+    .preview-buttons button {
+      padding: 12px 8px;
+      font-size: 0.62rem;
+    }
+
+    .tuning-control {
+      margin-top: 18px;
+    }
+
+    .settings-actions {
+      display: flex;
+      gap: 1px;
+      margin-top: 20px;
+    }
+
+    .settings-actions button {
+      padding: 12px 8px;
+      font-size: 0.6rem;
+    }
+
+    .settings-status {
+      min-height: 1em;
+      margin-top: 12px;
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+    }
+
+    .controller-status {
+      min-height: 1em;
+      padding: 2px 2px 4px;
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+      overflow-wrap: anywhere;
+    }
+    
+    button {
+      flex: 1;
+      min-height: 58px;
+      padding: 17px 12px;
+      border: 1px solid var(--line);
+      background: #000;
+      color: #707070;
+      cursor: pointer;
+      transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      font-family: 'Courier New', monospace;
+    }
+    
+    button:hover {
+      border-color: var(--line-strong);
+      color: #aaa;
+    }
+
+    button:focus-visible,
+    input[type="range"]:focus-visible {
+      outline: 1px solid #fff;
+      outline-offset: 3px;
+    }
+    
+    button.active {
+      border-color: #fff;
+      color: #fff;
+      background: #070707;
+    }
+    
+    .slider-container {
+      border: 1px solid var(--line);
+      padding: 24px;
+      background: #020202;
+    }
+    
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 0.15em;
+    }
+    
+    input[type="range"] {
+      width: 100%;
+      -webkit-appearance: none;
+      background: #1a1a1a;
+      height: 2px;
+      outline: none;
+    }
+    
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      cursor: pointer;
+    }
+    
+    .start-btn {
+      background: #fff;
+      color: #000;
+      border: none;
+      font-weight: 400;
+      font-size: 0.8rem;
+      padding: 25px;
+      letter-spacing: 0.4em;
+      width: min(100%, var(--control-width));
+      flex: 0 0 auto;
+    }
+    
+    .start-btn:hover {
+      background: #ddd;
+    }
+    
+    .description {
+      margin-top: 40px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      width: 100%;
+      max-width: var(--control-width);
+      font-size: 0.75rem;
+      line-height: 2;
+      color: #737373;
+      letter-spacing: 0.05em;
+    }
+    
+    .hidden {
+      display: none !important;
+    }
+    
+    .data-line {
+      margin-top: 30px;
+      font-size: 0.6rem;
+      opacity: 0.15;
+      letter-spacing: 0.3em;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 0 18px 72px;
+      }
+
+      .performance-stage {
+        padding: 28px 0 48px;
+      }
+
+      .phase-display {
+        font-size: 1.8rem;
+      }
+
+      .led-container {
+        width: min(100%, 480px);
+        gap: 64px;
+        margin-bottom: 52px;
+      }
+
+      .led-box {
+        width: 92px;
+        flex-basis: 92px;
+      }
+
+      .led {
+        width: 56px;
+        height: 56px;
+      }
+
+      button {
+        min-height: 54px;
+        padding-inline: 8px;
+        font-size: 0.68rem;
+      }
+
+      .sound-lab,
+      .slider-container,
+      .description {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .led-container {
+        width: 100%;
+        gap: 28px;
+      }
+
+      .phase-buttons,
+      .sound-buttons,
+      .preview-buttons,
+      .transport-buttons,
+      .settings-actions {
+        flex-wrap: wrap;
+      }
+
+      .phase-buttons button {
+        flex-basis: 31%;
+      }
+    }

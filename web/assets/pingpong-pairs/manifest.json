@@ -1,0 +1,11 @@
+[
+  {
+    "file": "rally-clean.wav",
+    "source": "ping-pong-table-tennis.mp3",
+    "derivedFrom": "pair-01.wav",
+    "tableOffset": 0.120272,
+    "tableToPaddleDb": -10.22,
+    "extraImpacts": 0,
+    "processing": "140 Hz high-pass, two tapered impact windows; recorded background tail excluded"
+  }
+]

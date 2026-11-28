@@ -1,0 +1,69 @@
+(footprint "LEFT_FLYING_LEADS"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "J2"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "b5862565-49be-4889-9e53-54586962b9df")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "TO LEFT LED"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7ed3aefb-ea02-42a4-b896-440c3999f6f6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9eba8288-2a55-4ca4-bd3b-5ce63a99643a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3e7601ed-d07d-4dbd-b990-c2e2f5a9acdc")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" thru_hole circle
+		(at -8.89 0)
+		(size 1.6 1.6)
+		(drill 0.9)
+		(layers "*.Cu" "B.Mask")
+		(remove_unused_layers no)
+		(uuid "e11ccf2a-3c60-44d7-ad4e-81e96977f9ae")
+	)
+	(pad "2" thru_hole circle
+		(at 8.89 0)
+		(size 1.6 1.6)
+		(drill 0.9)
+		(layers "*.Cu" "B.Mask")
+		(remove_unused_layers no)
+		(uuid "10db96c4-98f7-422d-9d5e-43144881aefc")
+	)
+	(embedded_fonts no)
+)

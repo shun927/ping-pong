@@ -1,0 +1,14 @@
+{
+  "kicad_version": "10.0.2",
+  "result": "PASS",
+  "native_netlist_expected_active_nets": 9,
+  "USB_5V_and_3V3_isolated": true,
+  "unique_drilled_grid_holes": 420,
+  "factory_BCu_segments": 356,
+  "insulated_jumpers": 9,
+  "ERC_violations": 0,
+  "DRC_violations": 0,
+  "unconnected_items": 0,
+  "schematic_parity_issues": 0,
+  "scope": "Logical/native model checks only. Not measured fit, manufacturing data, thermal or physical electrical testing."
+}

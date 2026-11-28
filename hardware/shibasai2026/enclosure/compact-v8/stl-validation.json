@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01_Control_body_USB_DIRECT_TRIAL.stl",
+    "triangles": 1940,
+    "size_mm": [
+      110.0,
+      100.0,
+      37.0
+    ],
+    "closed_edges": true,
+    "volume_mm3": 73635.74
+  },
+  {
+    "file": "02_Control_lid.stl",
+    "triangles": 300,
+    "size_mm": [
+      110.0,
+      100.0,
+      3.0
+    ],
+    "closed_edges": true,
+    "volume_mm3": 32905.67
+  },
+  {
+    "file": "03_PCB_horizontal_retainer_PRINT_TWO.stl",
+    "triangles": 156,
+    "size_mm": [
+      80.8,
+      9.2,
+      2.4
+    ],
+    "closed_edges": true,
+    "volume_mm3": 1746.33
+  },
+  {
+    "file": "05_USB_fit_coupon_TRIAL.stl",
+    "triangles": 32,
+    "size_mm": [
+      50.0,
+      36.0,
+      2.4
+    ],
+    "closed_edges": true,
+    "volume_mm3": 3859.2
+  }
+]

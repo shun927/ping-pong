@@ -1,0 +1,77 @@
+(footprint "WIRE_W8"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "W8"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "af3b90a9-ea27-45ec-9f09-6f6109e90b2e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "A2 -> F25"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a11ac6aa-ab8a-4e4d-8ba5-a2ebcec1e47f")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "07bcc945-e153-44f6-a1e0-5a8f207fd2cb")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ae18640f-594e-4163-a1e8-f945d4d3e71d")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+(jumper_pad_groups ("1" "2"))
+	(pad "1" smd circle
+		(at 0 0)
+		(size 0.5 0.5)
+		(layers "B.Cu")
+		(uuid "40498892-a433-45c4-80e2-635484babdde")
+	)
+	(pad "2" smd circle
+		(at 58.42 -17.78)
+		(size 0.5 0.5)
+		(layers "B.Cu")
+		(uuid "041f2a87-1d6d-4964-91a7-11eea53b9909")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/wire_W8.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

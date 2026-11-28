@@ -1,0 +1,10 @@
+﻿Wire,From (component view),To (component view)
+W1,PT15,J15
+W2,PT16,E15
+W3,PT24,J24
+W4,PT27,E24
+W5,NT3,J2
+W6,NT23,J23
+W7,NT28,E23
+W8,A2,F25
+W9,A4,E25

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>ping-pong</title>
+  <link rel="stylesheet" href="audio-settings.css">
+  <link rel="stylesheet" href="exhibition.css">
+    <link rel="stylesheet" href="timeline-editor.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <button id="openSoundSettingsBtn" class="settings-launcher" aria-haspopup="dialog" aria-controls="soundSettingsDialog">音の設定 <span aria-hidden="true">↗</span></button>
+  <section class="performance-stage" aria-label="演奏と左右の光">
+    <div class="phase-display" id="phaseDisplay">ping-pong</div>
+    <div class="controller-status">光の関係を切替 ／ 十字キー ← →</div>
+
+    <div class="led-container">
+      <div class="led-box">
+        <div class="led-label">左</div>
+        <div class="led" id="ledLeft"></div>
+        <div class="freq-display">左の出力</div>
+        <div class="sound-indicator" id="soundLeft">◼</div>
+      </div>
+      <div class="led-box">
+        <div class="led-label">右</div>
+        <div class="led" id="ledRight"></div>
+        <div class="freq-display">右の出力</div>
+        <div class="sound-indicator" id="soundRight">◼</div>
+      </div>
+    </div>
+
+    <button class="start-btn" id="startBtn">音を有効にする ／ 画面で操作</button>
+  </section>
+
+  <div class="controls" id="settingsPanel">
+    <div class="phase-buttons hidden" id="phaseControls">
+      <button data-phase="SYNC" class="active">同期<span class="controller-hint"><br>／十字キー左右</span></button>
+      <button data-phase="SPLIT" aria-label="音と反対側の光に切替">左右反転<span class="controller-hint"><br>／十字キー左右</span></button>
+      <button data-phase="CHAOS">ランダム<span class="controller-hint"><br>／十字キー左右</span></button>
+    </div>
+
+    <div class="sound-lab hidden" id="performanceControls">
+      <div class="section-label">音と光の時間差<span class="controller-hint"> ／ 右スティック左右</span></div>
+      <label for="performanceOffset" id="performanceOffsetValue">同期 / 0 ms</label>
+      <input type="range" id="performanceOffset" min="-150" max="150" step="1" value="0" style="width:100%;margin:18px 0">
+      <button id="resetSyncBtn">同期に戻す<span class="controller-hint"> / △</span></button>
+      <p style="font-size:0.7rem;line-height:1.8;margin-top:14px;color:#aaa">右スティック：左で光を早める／右で遅らせる。離すとその時間差を保持。<br>十字キー：左右で光の関係、上で速く、下で遅く。<br>△：同期・時間差ゼロへ戻す。音色や音量はそのまま。</p>
+    </div>
+    <div class="controller-status hidden" id="controllerStatus" aria-live="polite">コントローラー ／ 接続後にいずれかのボタンを押してください</div>
+    <div class="light-controls" role="group" aria-label="実物ライトの接続">
+      <button id="connectLightsBtn">照明を接続 ／ 画面で操作</button>
+      <label for="lightOffset">実機同期の校正（ミリ秒）／画面で調整</label>
+      <input id="lightOffset" type="number" min="-20" max="100" step="1" value="0">
+    </div>
+    <div class="controller-status" id="lightsStatus" aria-live="polite">照明 ／ 未接続（音と画面の光で試せます）</div>
+
+  </div>
+
+  <div class="description" id="desc">
+    金属音：硬い立ち上がりと短い反響を持つ音。<br>
+    卓球音：ラケット音・台への反射・余韻を含む録音。<br><br>
+    同期：音と同じ側の光が点灯。<br>
+    音と反対側の光が点灯する状態にも切り替えられます。<br>
+    ランダム：音の流れを保ち、左右の光が不規則に変化。<br>
+    時間差：選んだ光の関係に、早まり・遅れを加えます。
+  </div>
+
+  <div class="data-line" id="dataLine">金属音 ／ 短い反響</div>
+
+
+  <dialog id="soundSettingsDialog" class="audio-settings" aria-labelledby="audioSettingsTitle" aria-describedby="audioSettingsHint">
+    <header class="audio-settings-header">
+      <div class="panel-heading"><div><p class="eyebrow">PING-PONG / SOUND</p><h2 id="audioSettingsTitle">音の設定 <span id="settingsSoundName" class="current-sound">金属音</span></h2></div><button id="closeSoundSettingsBtn" class="close-settings" aria-label="音の設定を閉じる">閉じる <span aria-hidden="true">×</span></button></div>
+      <p id="audioSettingsHint">音を聴きながら調整できます。変更はすぐに反映されます。</p>
+      <div class="transport-buttons" id="transportControls" role="group" aria-label="再生と消音"><button id="runBtn">再生</button><button id="muteBtn" aria-pressed="false">消音</button></div>
+      <div class="settings-tabs" role="tablist" aria-label="音の設定項目">
+        <button id="audioTabSound" role="tab" aria-selected="true" aria-controls="audioPaneSound" data-audio-tab="sound">音色・聴き比べ</button>
+        <button id="audioTabTuning" role="tab" aria-selected="false" aria-controls="audioPaneTuning" tabindex="-1" data-audio-tab="tuning">音の調整</button>
+        <button id="audioTabVolume" role="tab" aria-selected="false" aria-controls="audioPaneVolume" tabindex="-1" data-audio-tab="volume">音量</button>
+      </div>
+    </header>
+    <div class="audio-settings-body sound-lab" id="soundLab">
+      <section id="audioPaneSound" role="tabpanel" aria-labelledby="audioTabSound" tabindex="0">
+        <div class="setting-section"><h3>音色を選ぶ</h3><div class="sound-buttons mode-choices" role="group" aria-label="音色の切替">
+          <button data-sound="PINGPONG" aria-pressed="false"><strong>卓球音</strong><span>ラケットと台の打音</span></button>
+          <button data-sound="METAL" class="active" aria-pressed="true"><strong>金属音</strong><span>硬い立ち上がりと短い反響</span></button>
+        </div></div>
+        <section id="rallyComparison" class="setting-section" hidden>
+          <div class="section-heading"><h3>卓球音を聴き比べる</h3><span class="subtle-tag">同じ音素材</span></div>
+          <div class="comparison-choices" role="group" aria-label="卓球音の再生方法">
+            <button id="rallyBounceBtn" class="active comparison-choice" aria-pressed="true"><span class="choice-top"><span class="choice-letter">G</span><span class="choice-badge">標準</span></span><strong>打球とバウンド</strong><span>球の勢いと台の音がつながる、<br>採用済みの基準となる音です。</span></button>
+            <button id="rallySeparationBtn" class="comparison-choice" aria-pressed="false"><span class="choice-top"><span class="choice-letter">I</span><span class="choice-badge">比較用</span></span><strong>左右の位置を明確に</strong><span>Gの打球位置を保ち、バウンドが反対側から聞こえる位置を強めます。</span></button>
+          </div>
+          <details id="rallyArchive" class="rally-archive"><summary>以前の再生を聴く <span>A–F・H 保存版</span></summary>
+            <button id="rallyPlacementBtn" class="comparison-archive" aria-pressed="false"><span>H ／ 中央寄せの比較</span><span>保存版</span></button>
+            <button id="rallyAttackBtn" class="comparison-archive" aria-pressed="false"><span>F ／ 打球の輪郭</span><span>保存版</span></button>
+            <button id="rallyRoomBtn" class="comparison-archive" aria-pressed="false"><span>E ／ 響きの収まり</span><span>保存版</span></button>
+            <button id="rallyFlowBtn" class="comparison-archive" aria-pressed="false"><span>D ／ 強弱のつながり</span><span>保存版</span></button>
+            <button id="rallyDepthBtn" class="comparison-archive" aria-pressed="false"><span>C ／ 台の距離感</span><span>保存版</span></button>
+            <button id="rallyConnectedBtn" class="comparison-archive" aria-pressed="false"><span>B ／ ラリーのつながり</span><span>保存版</span></button>
+            <button id="rallyBaselineBtn" class="comparison-archive" aria-pressed="false"><span>A ／ 以前の固定再生</span><span>保存版</span></button>
+          </details>
+          <p id="rallyComparisonStatus" class="setting-help" aria-live="polite">Gを標準にしています。Iと切り替えて比較できます。</p>
+        </section>
+        <div class="setting-section audition-section"><h3>一打ずつ確認</h3><div class="preview-buttons"><button id="testLeftBtn">← 左を鳴らす <kbd>L1</kbd></button><button id="testRightBtn">右を鳴らす → <kbd>R1</kbd></button></div><p class="setting-help">ラリーの連続再生は上の「再生」から。</p></div>
+      </section>
+      <section id="audioPaneTuning" role="tabpanel" aria-labelledby="audioTabTuning" tabindex="0" hidden>
+        <div class="setting-section"><h3>音の質感</h3><div class="tuning-control">
+      <div class="slider-label"><label id="toneLabel" for="toneSlider">音の高さ</label><output id="toneValue" for="toneSlider">50</output></div>
+      <div class="range-adjust"><button type="button" data-adjust="toneSlider" data-step="-1" aria-label="音の高さを下げる">−</button><input id="toneSlider" type="range" min="0" max="100" value="50"><button type="button" data-adjust="toneSlider" data-step="1" aria-label="音の高さを上げる">＋</button></div>
+      <div class="range-ends"><span>低い</span><span>高い</span></div>
+    </div><div class="tuning-control">
+      <div class="slider-label"><label id="resonanceLabel" for="resonanceSlider">打音の硬さ</label><output id="resonanceValue" for="resonanceSlider">60</output></div>
+      <div class="range-adjust"><button type="button" data-adjust="resonanceSlider" data-step="-1" aria-label="打音の硬さを下げる">−</button><input id="resonanceSlider" type="range" min="0" max="100" value="60"><button type="button" data-adjust="resonanceSlider" data-step="1" aria-label="打音の硬さを上げる">＋</button></div>
+      <div class="range-ends"><span id="resonanceLow">柔らかい</span><span id="resonanceHigh">硬い</span></div>
+    </div><div class="tuning-control">
+      <div class="slider-label"><label id="spaceLabel" for="spaceSlider">空間の響き</label><output id="spaceValue" for="spaceSlider">38</output></div>
+      <div class="range-adjust"><button type="button" data-adjust="spaceSlider" data-step="-1" aria-label="空間の響きを下げる">−</button><input id="spaceSlider" type="range" min="0" max="100" value="38"><button type="button" data-adjust="spaceSlider" data-step="1" aria-label="空間の響きを上げる">＋</button></div>
+      <div class="range-ends"><span>少ない</span><span>多い</span></div>
+    </div></div>
+        <div class="setting-section slider-container" id="speedControl"><h3>ラリーの速さ</h3><div class="tuning-control">
+      <div class="slider-label"><label for="speedSlider">打球の間隔</label><output id="speedValue" for="speedSlider">250</output></div>
+      <div class="range-adjust"><button type="button" data-adjust="speedSlider" data-step="-10" aria-label="打球の間隔を下げる">−</button><input id="speedSlider" type="range" min="100" max="1000" value="250"><button type="button" data-adjust="speedSlider" data-step="10" aria-label="打球の間隔を上げる">＋</button></div>
+      <div class="range-ends"><span>速い · 100 ms</span><span>ゆっくり · 1,000 ms</span></div>
+    </div><p class="setting-help">値を小さくすると、打ち合う間隔が短くなります。</p></div>
+      </section>
+      <section id="audioPaneVolume" role="tabpanel" aria-labelledby="audioTabVolume" tabindex="0" hidden>
+        <div class="setting-section slider-container" id="outputControl"><h3>出力の大きさ</h3><div class="tuning-control">
+      <div class="slider-label"><label for="masterLevelSlider">全体の音量</label><output id="masterLevelValue" for="masterLevelSlider">65</output></div>
+      <div class="range-adjust"><button type="button" data-adjust="masterLevelSlider" data-step="-5" aria-label="全体の音量を下げる">−</button><input id="masterLevelSlider" type="range" min="0" max="100" value="65"><button type="button" data-adjust="masterLevelSlider" data-step="5" aria-label="全体の音量を上げる">＋</button></div>
+      <div class="range-ends"><span>消音</span><span>最大</span></div>
+    </div><p class="setting-help">すべての音に共通する音量です。</p></div>
+        <div class="setting-section"><h3>音色ごとのバランス</h3><div class="tuning-control">
+      <div class="slider-label"><label for="pingpongLevelSlider">卓球音の音量</label><output id="pingpongLevelValue" for="pingpongLevelSlider">100</output></div>
+      <div class="range-adjust"><button type="button" data-adjust="pingpongLevelSlider" data-step="-5" aria-label="卓球音の音量を下げる">−</button><input id="pingpongLevelSlider" type="range" min="0" max="100" value="100"><button type="button" data-adjust="pingpongLevelSlider" data-step="5" aria-label="卓球音の音量を上げる">＋</button></div>
+      <div class="range-ends"><span>小さい</span><span>大きい</span></div>
+    </div><div class="tuning-control">
+      <div class="slider-label"><label for="metalLevelSlider">金属音の音量</label><output id="metalLevelValue" for="metalLevelSlider">100</output></div>
+      <div class="range-adjust"><button type="button" data-adjust="metalLevelSlider" data-step="-5" aria-label="金属音の音量を下げる">−</button><input id="metalLevelSlider" type="range" min="0" max="100" value="100"><button type="button" data-adjust="metalLevelSlider" data-step="5" aria-label="金属音の音量を上げる">＋</button></div>
+      <div class="range-ends"><span>小さい</span><span>大きい</span></div>
+    </div></div>
+      </section>
+    </div>
+    <footer class="audio-settings-footer"><div class="settings-actions"><button id="saveSettingsBtn" class="primary-action">設定を保存</button><button id="resetSettingsBtn">初期設定に戻す</button></div><div class="settings-status" id="settingsStatus" role="status" aria-live="polite"></div><p class="setting-help">保存すると、次回も同じ音色・調整値・音量で始められます。</p></footer>
+  </dialog>
+
+  <script src="input-protocol.js?v=japanese-v1"></script>
+  <script src="gamepad-adapter.js?v=japanese-v1"></script>
+  <script src="steady-timer.js"></script>
+  <script src="serial-lights.js?v=japanese-v1"></script>
+  <script src="timeline-project.js"></script>
+  <script src="compositions.js"></script>
+  <script src="performance-modes.js"></script>
+  <script src="assets/pingpong-pairs/rally-samples.js"></script>
+  <script src="app.js"></script>
+  <script src="timeline-editor.js"></script>
+  <script src="exhibition.js"></script>
+</body>
+</html>

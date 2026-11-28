@@ -1,0 +1,11 @@
+{
+  "name": "ping-pong",
+  "short_name": "ping-pong",
+  "description": "Stereo sound and light performance instrument",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "ja"
+}

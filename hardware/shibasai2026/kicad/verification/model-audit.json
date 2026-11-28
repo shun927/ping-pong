@@ -1,0 +1,105 @@
+{
+  "revision": "K3",
+  "result": "PASS",
+  "XIAO_14_hole_alignment_max_error_mm": 0.0,
+  "5648_JP3_four_holes_match": true,
+  "all_referenced_models_exist": true,
+  "module_board_underside_above_carrier_mm": 11.04,
+  "note": "Header mating/lead bend and actual assembly still need physical verification. Reconstructed passive models are not manufacturer STEP.",
+  "models": {
+    "xiao-official.step": {
+      "kind": "manufacturer STEP; rigid datum transform only",
+      "source": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+      "sha256": "685335692dd481645c9c86884e219cbc5449aa06bd25bed1ba2ae39e52acd1cb"
+    },
+    "5648-official.step": {
+      "kind": "manufacturer STEP; rigid datum transform only",
+      "source": "https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/5648%20MOSFET%20Driver",
+      "sha256": "38a6dabcdd8b9c4fc0932b39061368fcb42b75a2ffd18122eff69a8ab2646550"
+    },
+    "CF25J220RB.wrl": {
+      "kind": "selected-part dimensional reconstruction, not manufacturer CAD",
+      "dimensions_mm": {
+        "body_length": 6.3,
+        "body_diameter": 2.3,
+        "formed_pitch": 10.16
+      },
+      "source": "https://akizukidenshi.com/catalog/g/g125221/",
+      "sha256": "f7727e324a95f7ae34735dd7f70552d67f06edf2b364a30d0e3a918a1673cd86"
+    },
+    "16PX47MEFC5X11.wrl": {
+      "kind": "selected-part dimensional reconstruction, not manufacturer CAD",
+      "dimensions_mm": {
+        "body_diameter": 5,
+        "body_height": 11,
+        "native_pitch": 2,
+        "formed_pitch": 2.54
+      },
+      "source": "https://akizukidenshi.com/catalog/g/g110270/",
+      "sha256": "f05148c10987e6e71bc75fb22602847fcf11cdf7087a2248797051b2ab01dd46"
+    },
+    "MF-R050.wrl": {
+      "kind": "selected-part dimensional reconstruction, not manufacturer CAD",
+      "dimensions_mm": {
+        "maximum_width": 7.9,
+        "maximum_thickness": 3.1,
+        "native_pitch": 5.1,
+        "formed_pitch": 5.39
+      },
+      "source": "https://www.bourns.com/data/global/PDFs/mfr.pdf",
+      "sha256": "15943ccd85b4d6254b96ac0b96484f6c06e856fa640134a727347579ba30435e"
+    },
+    "PinHeader_1x04_P2.54mm_Vertical.step": {
+      "kind": "KiCad standard geometry / selected 2.54mm connector dimensions",
+      "sha256": "a74079b8d06bda78847623b39ee1855ffd1d9a8c1e896b349e4f1dc2056d44d9"
+    },
+    "PinHeader_1x07_P2.54mm_Vertical.step": {
+      "kind": "KiCad standard geometry / selected 2.54mm connector dimensions",
+      "sha256": "e2494ee514c349bfd27fc085f05e73e35a61d73b2303a72b707c562b1f6b7dc6"
+    },
+    "PinSocket_1x04_P2.54mm_Vertical.step": {
+      "kind": "KiCad standard geometry / selected 2.54mm connector dimensions",
+      "sha256": "0b6cc232aa72f09f14de4bc492e3ba9a06f711bfb0bc8197cb28fb6bea9b7be3"
+    },
+    "PinSocket_1x07_P2.54mm_Vertical.step": {
+      "kind": "KiCad standard geometry / selected 2.54mm connector dimensions",
+      "sha256": "ea5b937912dc661ec5e804aac6b5afbf539195f619f3d2b7e9a031e44d0e1b40"
+    },
+    "wire_W1.wrl": {
+      "kind": "insulated jumper route visualization",
+      "sha256": "73c7fb81f2daed6e6ba397fb7a89d29f34ee3d1097a32626debe3212b43f03f5"
+    },
+    "wire_W2.wrl": {
+      "kind": "insulated jumper route visualization",
+      "sha256": "7e9e1b2c5deab63d5428e82aa97ba4e42629d1dde10da5cb75c3f03d070277fe"
+    },
+    "wire_W3.wrl": {
+      "kind": "insulated jumper route visualization",
+      "sha256": "73c7fb81f2daed6e6ba397fb7a89d29f34ee3d1097a32626debe3212b43f03f5"
+    },
+    "wire_W4.wrl": {
+      "kind": "insulated jumper route visualization",
+      "sha256": "2bd2f73e28c07eb77a5a2bb05fd1b30f965d9f25e1258af374161b08afc11ee4"
+    },
+    "wire_W5.wrl": {
+      "kind": "insulated jumper route visualization",
+      "sha256": "bd91e17f2cf39e4d52ce687e57730c733834ea863a8ed530030eea01e4f37072"
+    },
+    "wire_W6.wrl": {
+      "kind": "insulated jumper route visualization",
+      "sha256": "4ffb0973d41c55df2abfc50ec08cffc5368f0c4feb746b908c3fdc4ac4ab17b7"
+    },
+    "wire_W7.wrl": {
+      "kind": "insulated jumper route visualization",
+      "sha256": "35e7c947c1fc1c036149a1959252257a7a1ce42d3dc5c6e6f45dc3059ec8d5d5"
+    },
+    "wire_W8.wrl": {
+      "kind": "insulated jumper route visualization",
+      "sha256": "42afa9c2c70bb923b1d155a9901f018915ca686fe3017df383243f78a09415af"
+    },
+    "wire_W9.wrl": {
+      "kind": "insulated jumper route visualization",
+      "sha256": "e4c3dab5b652cb9b5e6fa56dfd67aad3b66f5ebdaa9e083319b43eaf7d23dc98"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "independent_copper_and_csv_check": "PASS",
+  "distinct_terminal_nets": 13,
+  "OEM_5648_terminal_and_low_side_switch_check": "PASS",
+  "nominal_LED_current_mA": 9.545,
+  "nominal_resistor_power_W": 0.02,
+  "assumed_supply_upper_V": 5.25,
+  "assumed_resistance_lower_ohm": 209,
+  "hypothetical_shorted_LED_current_mA": 25.12,
+  "hypothetical_shorted_LED_resistor_power_W": 0.1319,
+  "scope": "DC topology + OEM net references + static bounds, not SPICE, ERC certification, measured fit or operation",
+  "remaining": [
+    "DC jack contact identification and polarity",
+    "No reverse supply protection",
+    "Physical header orientation and solder bridges",
+    "Measured LED brightness/current",
+    "Boot/reset/disconnect firmware fail-safe",
+    "Thermal and 8-hour exhibition test"
+  ]
+}

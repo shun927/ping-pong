@@ -1,0 +1,112 @@
+[
+  {
+    "plate": 1,
+    "name": "01_Cube_A_and_fit_tests",
+    "time": "6h 22m 34s",
+    "filament_g": 123.25,
+    "motion_bounds_mm": {
+      "X": [
+        20.21,
+        171.903
+      ],
+      "Y": [
+        6.097,
+        215.79
+      ],
+      "Z": [
+        0.2,
+        72.2
+      ]
+    },
+    "first_layer_z": 0.2,
+    "gcode_unmodified": true
+  },
+  {
+    "plate": 2,
+    "name": "02_Cube_B",
+    "time": "3h 55m 30s",
+    "filament_g": 79.66,
+    "motion_bounds_mm": {
+      "X": [
+        48.097,
+        171.903
+      ],
+      "Y": [
+        48.097,
+        172.332
+      ],
+      "Z": [
+        0.2,
+        32.4
+      ]
+    },
+    "first_layer_z": 0.2,
+    "gcode_unmodified": true
+  },
+  {
+    "plate": 3,
+    "name": "03_LED_deck_A",
+    "time": "2h 17m 44s",
+    "filament_g": 44.36,
+    "motion_bounds_mm": {
+      "X": [
+        52.21,
+        167.79
+      ],
+      "Y": [
+        52.21,
+        167.79
+      ],
+      "Z": [
+        0.2,
+        7.4
+      ]
+    },
+    "first_layer_z": 0.2,
+    "gcode_unmodified": true
+  },
+  {
+    "plate": 4,
+    "name": "04_LED_deck_B",
+    "time": "2h 17m 44s",
+    "filament_g": 44.37,
+    "motion_bounds_mm": {
+      "X": [
+        52.21,
+        167.79
+      ],
+      "Y": [
+        52.21,
+        167.79
+      ],
+      "Z": [
+        0.2,
+        7.4
+      ]
+    },
+    "first_layer_z": 0.2,
+    "gcode_unmodified": true
+  },
+  {
+    "plate": 5,
+    "name": "05_Control_body_and_lid",
+    "time": "5h 49m 4s",
+    "filament_g": 111.8,
+    "motion_bounds_mm": {
+      "X": [
+        50.545,
+        168.903
+      ],
+      "Y": [
+        2.097,
+        213.79
+      ],
+      "Z": [
+        0.2,
+        37.4
+      ]
+    },
+    "first_layer_z": 0.2,
+    "gcode_unmodified": true
+  }
+]

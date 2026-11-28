@@ -1,0 +1,326 @@
+/* ping-pong システム画面 — DAW型：上に操作バー、左にメニュー、下に状態バー。作者が1920×1080で使う前提。 */
+/* ---- 作品表示：光だけを大きく。操作とカーソルはマウスを動かしたときだけ出す ---- */
+.art-controls {position:fixed;top:20px;left:20px;z-index:5;display:flex;gap:8px;transition:opacity .4s}
+.exhibition-launcher {min-height:40px;padding:8px 16px;background:#000;color:#f2f2f2;border:1px solid #4a4a4a;border-radius:0;font:13px "Yu Gothic UI","Segoe UI",system-ui,sans-serif;letter-spacing:0;cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px)}
+.exhibition-launcher:hover {border-color:#fff}
+.exhibition-launcher:focus-visible {outline:1px solid #fff;outline-offset:2px}
+body.operator-open {overflow:hidden}
+body.operator-open>:not(#exhibitionDialog):not(script) {display:none!important}
+body.operator-artwork {height:100dvh;padding:0;overflow:hidden;background:#000}
+body.operator-artwork:not(.art-awake) {cursor:none}
+body.operator-artwork:not(.art-awake) .art-controls {opacity:0;pointer-events:none}
+body.operator-artwork>:not(.performance-stage):not(.art-controls):not(script) {display:none!important}
+body:not(.operator-artwork) .art-controls>:not(#openExhibitionBtn) {display:none}
+body.operator-artwork .performance-stage {display:grid;grid-template-rows:auto 1fr;align-items:center;justify-items:center;width:100%;min-height:100dvh;height:100dvh;margin:0;padding:clamp(28px,5vh,56px) 24px;box-sizing:border-box}
+body.operator-artwork .phase-display,body.operator-artwork .led-container {margin:0}
+body.operator-artwork .phase-display {font:400 clamp(18px,1.6vw,26px)/1.2 "Yu Gothic UI","Segoe UI",system-ui,sans-serif;letter-spacing:.3em;text-indent:.3em;color:#ffffff59}
+body.operator-artwork .led-container {width:min(100%,calc(100vw - 48px));justify-content:space-evenly;gap:0}
+body.operator-artwork .led-box {width:auto;flex:none}
+body.operator-artwork .led {--size:min(30vmin,34vw);width:var(--size);height:var(--size);background:#050505;border-color:#161616}
+body.operator-artwork .led.on {background:#fff;border-color:#fff;box-shadow:0 0 calc(var(--size)*.5) #ffffffcc,0 0 calc(var(--size)*1.1) #ffffff4d}
+body.operator-artwork .led-label {margin-bottom:clamp(14px,2.4vh,28px);font-size:clamp(11px,.9vw,15px);color:#ffffff40;opacity:1}
+body.operator-artwork .performance-stage>.controller-status,body.operator-artwork #startBtn,body.operator-artwork .freq-display,body.operator-artwork .sound-indicator {display:none!important}
+
+/* ---- tokens ---- */
+.exhibition {
+ /* 作品と同じ白黒。色は意味のある所だけ（赤＝停止・異常、黄＝消音・注意・未保存）。 */
+ --bg:#121212; --surface:#121212; --surface-2:#1c1c1c; --surface-3:#2b2b2b; --well:#0b0b0b;
+ --line:#2e2e2e; --line-strong:#5a5a5a; --text:#f0f0f0; --text-2:#d4d4d4; --muted:#a8a8a8;
+ --accent:#fff; --accent-strong:#fff; --accent-ink:#000; --accent-soft:transparent;
+ --danger:#ff6a5f; --danger-bg:#000; --warn:#ffd23f; --warn-bg:#000; --ok:#f2f2f2;
+ --radius:0; --radius-sm:0;
+ --font:"Yu Gothic UI","Segoe UI",system-ui,sans-serif; --mono:"Cascadia Mono",Consolas,ui-monospace,monospace;
+}
+.exhibition {position:fixed;z-index:10;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:100%;height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--font);letter-spacing:0;color-scheme:dark;overflow:hidden}
+.exhibition[hidden] {display:none!important}
+.exhibition [hidden] {display:none!important}
+.ex-sr-only {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+.exhibition h2,.exhibition h3,.exhibition h4,.exhibition p {margin:0;letter-spacing:0}
+.exhibition h2 {font-size:17px;line-height:1.2;font-weight:650;white-space:nowrap;flex:none}
+.exhibition h3 {font-size:15px;line-height:1.4;font-weight:600}
+.exhibition h4 {font-size:13px;font-weight:600;color:var(--text-2)}
+.exhibition p {color:var(--text-2);line-height:1.6}
+.exhibition svg {width:18px;height:18px;fill:currentColor;flex:none}
+
+/* ---- controls ---- */
+.exhibition button {flex:initial;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--surface-2);color:var(--text);font:inherit;letter-spacing:0;cursor:pointer;line-height:1.3;transition:background .12s,border-color .12s}
+.exhibition button:hover {background:var(--surface-3);border-color:#566069}
+.exhibition button:disabled {opacity:.38;cursor:not-allowed}
+.exhibition button:focus-visible,.exhibition input:focus-visible,.exhibition select:focus-visible,.exhibition summary:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.exhibition button.primary {background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:650}
+.exhibition button.primary:hover {background:var(--accent-strong);border-color:var(--accent-strong)}
+.exhibition button.stop {background:var(--danger-bg);border-color:#8d4049;color:#ffd9dd}
+.exhibition button.stop:hover {background:#4c222a;border-color:var(--danger)}
+.exhibition button[aria-pressed=true] {border-color:var(--accent);background:var(--accent-soft)}
+.exhibition input[type=number],.exhibition input:not([type]),.exhibition input[type=text],.exhibition select {box-sizing:border-box;min-height:34px;padding:5px 9px;font:inherit;letter-spacing:0;border:1px solid var(--line-strong);background:var(--well);color:var(--text);border-radius:var(--radius-sm);max-width:100%}
+.exhibition input[type=number] {width:88px;font-variant-numeric:tabular-nums}
+.exhibition input[type=checkbox] {width:18px;height:18px;flex:none;accent-color:var(--accent);margin:0}
+.exhibition input[type=range] {accent-color:var(--accent);appearance:none;background:transparent;height:28px;cursor:pointer}
+.exhibition input[type=range]::-webkit-slider-runnable-track {height:4px;background:var(--line-strong);border-radius:4px}
+.exhibition input[type=range]::-webkit-slider-thumb {appearance:none;width:18px;height:18px;margin-top:-7px;background:var(--text);border:3px solid var(--accent);border-radius:50%;box-shadow:0 0 0 3px var(--bg)}
+.exhibition input[type=range]::-moz-range-track {height:4px;background:var(--line-strong);border-radius:4px}
+.exhibition input[type=range]::-moz-range-thumb {width:14px;height:14px;background:var(--text);border:3px solid var(--accent);border-radius:50%}
+
+/* ---- top bar ---- */
+.ex-bar {display:flex;align-items:center;gap:14px;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line);min-width:0}
+.ex-bar h2 {margin-right:6px}
+.ex-transport {display:flex;align-items:center;gap:6px}
+.exhibition .ex-transport button {min-height:38px}
+.exhibition .ex-transport .icon-only {padding:6px 9px}
+.exhibition #exStart {min-width:108px}
+#exStart[data-state=play] .i-pause,#exStart[data-state=pause] .i-play {display:none}
+#exMute .i-off,#exMute[aria-pressed=true] .i-on {display:none}
+#exMute[aria-pressed=true] .i-off {display:inline}
+.exhibition #exMute[aria-pressed=true] {background:var(--warn-bg);border-color:#8a6a2c;color:#ffe2ae}
+.ex-clock {display:flex;align-items:center;height:38px;box-sizing:border-box;margin-left:4px;padding:0 12px;min-width:20ch;justify-content:center;background:var(--well);border:1px solid var(--line);border-radius:var(--radius-sm);font:500 15px var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-strong);white-space:nowrap}
+.ex-segment {display:inline-flex;padding:2px;gap:2px;background:var(--well);border:1px solid var(--line);border-radius:var(--radius)}
+.exhibition .ex-segment button {min-height:32px;padding:4px 12px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted)}
+.exhibition .ex-segment button:hover {color:var(--text);background:var(--surface-2)}
+.exhibition .ex-segment button[aria-pressed=true] {background:var(--surface-3);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.ex-bar-end {margin-left:auto;display:flex;gap:8px}
+.exhibition #exSave.is-dirty {border-color:#8a6a2c}
+.exhibition #exSave.is-dirty::after {content:'';width:8px;height:8px;border-radius:50%;background:var(--warn)}
+
+/* ---- body: rail + main ---- */
+.ex-body {display:grid;grid-template-columns:80px minmax(0,1fr);min-height:0}
+.ex-tabs {display:flex;flex-direction:column;gap:4px;padding:10px 8px;background:var(--surface);border-right:1px solid var(--line)}
+.exhibition .ex-tabs button {position:relative;flex-direction:column;gap:5px;min-height:62px;padding:8px 2px;border:0;border-radius:var(--radius);background:transparent;color:var(--muted);font-size:11px;line-height:1.25;text-align:center}
+.exhibition .ex-tabs button svg {width:22px;height:22px}
+.exhibition .ex-tabs button:hover {background:var(--surface-2);color:var(--text)}
+.exhibition .ex-tabs [aria-selected=true] {background:var(--surface-3);color:var(--text)}
+.exhibition .ex-tabs [aria-selected=true]::before {content:'';position:absolute;left:-8px;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.ex-main {min-height:0;overflow:auto;padding:16px 20px;overscroll-behavior:contain}
+.ex-main>section {max-width:1760px;margin:0 auto}
+
+/* ---- status bar ---- */
+.ex-statusbar {display:flex;align-items:center;gap:20px;height:30px;padding:0 16px;background:var(--surface);border-top:1px solid var(--line);font-size:12px;min-width:0}
+.ex-messages {flex:1;min-width:0;display:flex;gap:18px}
+.ex-messages p {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.ex-messages p:empty {display:none}
+.exhibition #exReadiness {color:var(--warn)}
+.exhibition #exNotice {color:var(--text-2)}
+.ex-status {display:flex;align-items:center;gap:18px;color:var(--muted);white-space:nowrap}
+.ex-status strong {color:var(--text-2);font-weight:500}
+.ex-status [data-dot]::before {content:'';display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--muted);vertical-align:1px}
+.ex-status [data-ok=yes]::before {background:var(--ok)}
+.ex-status [data-ok=no]::before {background:var(--danger)}
+.ex-status [data-ok=warn]::before {background:var(--warn)}
+.ex-run-state {color:var(--text-2)}
+.ex-elapsed {font-variant-numeric:tabular-nums}
+
+/* ---- confirm popover (replaces the output checkbox) ---- */
+.ex-confirm {position:fixed;z-index:40;top:58px;left:140px;width:400px;padding:16px 18px;background:var(--surface-2);border:1px solid var(--line-strong);border-top:3px solid var(--warn);border-radius:var(--radius);box-shadow:0 18px 48px #000c}
+.ex-confirm h3 {margin-bottom:8px!important}
+.ex-confirm p {font-size:13px}
+.ex-confirm-actions {display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+
+/* ---- cards & shared parts ---- */
+.ex-card {padding:16px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);margin-bottom:14px;min-width:0}
+.ex-card-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ex-card-heading button {min-height:32px;padding:4px 12px;font-size:13px}
+.ex-inline,.ex-button-row {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ex-field {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.exhibition .ex-safety {font-size:12px;color:var(--muted);margin-top:10px}
+.exhibition .ex-output-state {margin-top:12px;font-size:13px;color:var(--text)}
+
+/* ---- 接続・テスト ---- */
+.ex-setup-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ex-setup-grid>.ex-card {margin:0}
+.ex-connection-card>button {min-width:132px}
+.ex-test-card {margin-top:14px}
+.ex-test-card .ex-inline {font-size:12px}
+.exhibition .test-grid {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exhibition .test-side {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.exhibition .test-light {grid-column:1/-1;padding:6px;text-align:center;border:1px solid var(--line);border-radius:var(--radius-sm);font-size:13px;font-weight:600;transition:background .08s}
+.exhibition .test-light.on {background:#fff;color:#111;box-shadow:0 0 24px #fff6}
+.ex-test-bottom {display:flex;align-items:center;gap:20px;margin-top:10px}
+.ex-test-bottom .ex-safety {margin:0;max-width:90ch}
+.ex-connect-end {display:flex;justify-content:flex-end}
+.ex-connect-end button {min-width:140px}
+
+/* ---- 演奏：手動操作 ---- */
+.exhibition #phaseControls {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.exhibition #phaseControls button {font:14px/1.4 var(--font);padding:10px 8px}
+.exhibition #phaseControls .active {border-color:var(--accent);background:var(--accent-soft)}
+.exhibition #performanceControls {display:block!important;background:transparent;border:0;padding:0;margin:0;max-width:none}
+.exhibition #performanceControls .section-label {color:var(--text-2);font:13px/1.5 var(--font);margin-bottom:6px}
+.exhibition #performanceControls p,.exhibition .controller-hint {display:none}
+.exhibition #performanceOffsetValue {display:block;font:600 18px/1.5 var(--font);color:var(--text)}
+.exhibition #performanceOffset {margin:10px 0!important}
+.exhibition #resetSyncBtn {min-height:32px;padding:4px 12px}
+.exhibition #exSpeed {border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.exhibition #exSpeed .setting-section {padding:0;margin:0;border:0;background:transparent}
+.exhibition #exSpeed .tuning-control {margin:0}
+.exhibition #exSpeed h3,.exhibition #exSpeed .setting-help {display:none}
+.exhibition .slider-label {font:13px/1.5 var(--font);display:flex;justify-content:space-between;gap:12px;color:var(--text-2);margin-bottom:8px}
+.exhibition .slider-label output {font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap;font-family:var(--mono)}
+.exhibition .range-adjust {display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:10px;align-items:center}
+.exhibition .range-adjust button {min-height:34px;padding:4px}
+.exhibition .range-adjust input {width:100%;min-width:0;margin:0}
+.exhibition .range-ends {display:flex;justify-content:space-between;gap:12px;color:var(--muted);font:11px/1.5 var(--font);margin-top:4px;padding:0}
+.exhibition #exPerformanceSound .setting-section {border:0;margin:0;padding:0}
+.exhibition #exPerformanceSound h3 {display:none}
+.exhibition .mode-choices {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.exhibition .mode-choices button {padding:10px}
+.exhibition .mode-choices strong {font:inherit;font-weight:600}
+.exhibition .mode-choices button>span {display:none}
+.exhibition .mode-choices [aria-pressed=true] {border-color:var(--accent);background:var(--accent-soft)}
+.ex-strikes {margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ex-strikes h4 {margin-bottom:8px}
+.ex-preview {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ---- 演奏：モニター ---- */
+.ex-timeline-editor {background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px}
+.ex-performance-workspace {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(360px,1fr);gap:16px;align-items:start}
+.ex-monitor {min-width:0;padding:12px 18px 18px;background:var(--well);border:1px solid var(--line);border-radius:var(--radius)}
+.ex-control-column {min-width:0}
+.ex-control-column>.ex-card:last-child {margin-bottom:0}
+.exhibition #exMonitorLights .led-container {width:100%;gap:24px;margin:0;padding:16px 0 18px}
+.exhibition #exMonitorLights .led-box {width:auto;flex:1;min-width:0}
+.exhibition #exMonitorLights .led-label {font:13px/1.5 var(--font);letter-spacing:0;text-indent:0;opacity:1;margin-bottom:12px;color:var(--text-2)}
+.exhibition #exMonitorLights .led {width:64px;height:64px;border-color:var(--line-strong);background:var(--surface-2);border-radius:6px}
+.exhibition #exMonitorLights .led.on {background:#fff;border-color:#fff;box-shadow:0 0 28px #fff8,0 0 64px #fff3}
+.exhibition #exMonitorLights .freq-display {display:none}
+.exhibition #exMonitorLights .sound-indicator {width:64px;margin:14px auto 0;padding:4px 0;border-bottom:2px solid var(--line-strong);opacity:1;color:var(--muted);font:12px/1.5 var(--font);letter-spacing:0}
+.exhibition #exMonitorLights .sound-indicator.active {border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.ex-live-values {display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--line);padding-top:14px;margin:0}
+.ex-live-values dt {color:var(--muted);font-size:12px;margin-bottom:4px}
+.ex-live-values dd {margin:0;font:600 20px/1.4 var(--font);font-variant-numeric:tabular-nums}
+#exAutoTimeline {margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#exModeStatus {font-size:12px;margin-bottom:10px}
+#exAutoProgress {display:block;width:100%;height:4px;appearance:none;border:0;background:var(--line-strong);accent-color:var(--accent)}
+#exAutoProgress::-webkit-progress-bar {background:var(--line-strong);border-radius:4px}
+#exAutoProgress::-webkit-progress-value {background:var(--accent);border-radius:4px}
+
+/* ---- 音・光 ---- */
+.ex-embedded {margin:0;max-width:none;min-width:0;background:transparent;border:0;color:var(--text)}
+.exhibition .ex-embedded .audio-settings-header {display:none}
+.exhibition .ex-embedded .audio-settings-body.sound-lab {padding:0;overflow:visible;max-width:none;background:transparent;border:0;margin:0}
+.exhibition .ex-embedded .setting-section {padding:16px;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.exhibition .ex-embedded .setting-section h3 {font-size:15px;margin-bottom:12px}
+.ex-embedded .setting-help,.ex-embedded .subtle-tag,.ex-embedded .audition-section {display:none}
+.exhibition .ex-embedded .tuning-control {margin:0}
+.exhibition #audioPaneTuning>.setting-section {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+.exhibition #audioPaneTuning h3 {grid-column:1/-1}
+.exhibition #audioPaneVolume {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exhibition #audioPaneVolume>.setting-section {margin:0}
+.exhibition #audioPaneVolume .tuning-control+.tuning-control {margin-top:18px}
+.ex-volume-limit {margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+.exhibition .ex-volume-limit .ex-field {margin:10px 0 0}
+.exhibition .ex-embedded .audio-settings-footer {padding:0;border:0;background:transparent}
+.ex-embedded .audio-settings-footer>.setting-help,.ex-embedded #saveSettingsBtn,.ex-embedded .settings-status {display:none}
+.exhibition .ex-embedded .settings-actions {display:block}
+.exhibition .comparison-choices {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exhibition .comparison-choice {text-align:left;padding:10px 12px;display:grid;gap:4px;justify-content:stretch}
+.exhibition .comparison-choice>span:last-child {display:none}
+.exhibition .comparison-choice .choice-top {margin:0}
+.exhibition .comparison-choice strong {font:600 14px/1.5 var(--font)}
+.exhibition .comparison-choice[aria-pressed=true] {border-color:var(--accent);background:var(--accent-soft)}
+.exhibition .rally-archive {margin-top:12px}
+.exhibition .rally-archive summary {font:12px/1.5 var(--font);cursor:pointer;color:var(--muted)}
+.exhibition .comparison-archive {margin-top:8px;width:100%;display:block;text-align:left}
+.exhibition .comparison-archive span:last-child {display:none}
+
+/* ---- 1画面に収める（幅1001px以上） ---- */
+@media(min-width:1001px){
+ /* 作者・体験者：モニター｜手動操作｜音色・一打 */
+ .exhibition:not(.is-auto-mode) .ex-main:has(#exPaneperform:not([hidden])) {display:flex;flex-direction:column}
+ .exhibition:not(.is-auto-mode) #exPaneperform:not([hidden]) {flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
+ .exhibition:not(.is-auto-mode) .ex-performance-workspace {flex:1;min-height:0;grid-template-columns:minmax(280px,.8fr) minmax(0,2fr);align-items:stretch}
+ .exhibition:not(.is-auto-mode) .ex-monitor {display:flex;flex-direction:column;justify-content:center;padding:24px 28px}
+ .exhibition:not(.is-auto-mode) #exMonitorLights .led {width:clamp(64px,7vw,132px);height:clamp(64px,7vw,132px)}
+ .exhibition:not(.is-auto-mode) #exMonitorLights .sound-indicator {width:clamp(64px,7vw,132px)}
+ .exhibition:not(.is-auto-mode) #exMonitorLights .led-container {padding:8px 0 28px}
+ .exhibition:not(.is-auto-mode) .ex-live-values {gap:20px;padding-top:20px}
+ .exhibition:not(.is-auto-mode) .ex-live-values dd {font-size:clamp(18px,1.6vw,28px)}
+ .exhibition:not(.is-auto-mode) .ex-control-column {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr);gap:16px;align-items:start;min-height:0}
+ .exhibition:not(.is-auto-mode) .ex-control-column>.ex-card {margin:0}
+ /* 音・光：2段組 */
+ .exhibition .ex-embedded .audio-settings-body.sound-lab {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
+ .exhibition .ex-embedded #audioPaneTuning,.exhibition .ex-embedded #audioPaneVolume {grid-column:1/-1}
+}
+@media(max-width:1000px) {
+ .ex-bar {flex-wrap:wrap;gap:8px}
+ .ex-setup-grid {grid-template-columns:1fr}
+ .ex-performance-workspace,.ex-performance-workspace.is-auto {grid-template-columns:1fr}
+ .ex-live-values {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ex-statusbar .ex-status span[data-dot] strong {display:none}
+}
+@media(max-width:700px) {
+ .ex-body {grid-template-columns:64px minmax(0,1fr)}
+ .exhibition .ex-tabs button {font-size:10px}
+ .ex-main {padding:12px}
+ .ex-clock {min-width:0}
+ .exhibition .test-side {grid-template-columns:1fr 1fr}
+ .exhibition #audioPaneTuning>.setting-section,.exhibition #audioPaneVolume {display:block}
+ .ex-live-values {grid-template-columns:1fr 1fr}
+ .ex-status [data-dot]:not([data-dot=audio]),.ex-elapsed {display:none}
+ .ex-confirm {left:12px;right:12px;width:auto}
+}
+
+/* ---- 見え方：白黒・四角・枠で囲まない。区切りは余白と見出しで示す ---- */
+.exhibition *,.exhibition *::before,.exhibition *::after {border-radius:0!important;box-shadow:none!important}
+.exhibition {font-size:14px}
+.exhibition h2 {font-size:15px;font-weight:600;letter-spacing:.04em}
+.exhibition h3 {font-size:13px;font-weight:600;color:var(--text-2)}
+.exhibition button {background:var(--surface-2);border-color:#3c3c3c;transition:none}
+.exhibition button:hover {background:var(--surface-3);border-color:#8a8a8a}
+.exhibition button:disabled {opacity:.45}
+.exhibition button:focus-visible,.exhibition input:focus-visible,.exhibition select:focus-visible,.exhibition summary:focus-visible {outline:2px solid #fff;outline-offset:2px}
+.exhibition button.primary,.exhibition button.primary:hover {background:var(--text);border-color:var(--text);color:#111}
+.exhibition button.stop {background:var(--surface-2);border-color:var(--danger);color:var(--danger)}
+.exhibition button.stop:hover {background:var(--danger);color:#111}
+/* 選択中：白い枠と太字。大きな白い塗りは眩しいので使わない */
+.exhibition button[aria-pressed=true],.exhibition button[aria-pressed=true]:hover,
+.exhibition .mode-choices [aria-pressed=true],.exhibition .comparison-choice[aria-pressed=true],
+.exhibition #phaseControls .active,.exhibition .ex-embedded button.active {background:var(--surface-3);border-color:var(--text);color:#fff;font-weight:600}
+.exhibition #exMute[aria-pressed=true],.exhibition #exMute[aria-pressed=true]:hover {background:var(--surface-2);border-color:var(--warn);color:var(--warn)}
+/* 停止中の消音は普通の状態なので目立たせない */
+.exhibition:not(.is-running) #exMute[aria-pressed=true] {border-color:#3c3c3c;color:var(--text-2)}
+.exhibition input[type=range]::-webkit-slider-runnable-track {height:2px;background:#6a6a6a}
+.exhibition input[type=range]::-webkit-slider-thumb {width:14px;height:14px;margin-top:-6px;background:#fff;border:0}
+.exhibition input[type=range]::-moz-range-track {height:2px;background:#6a6a6a}
+.exhibition input[type=range]::-moz-range-thumb {width:14px;height:14px;background:#fff;border:0}
+.exhibition input[type=number],.exhibition input:not([type]),.exhibition input[type=text],.exhibition select {background:var(--well);border-color:#4a4a4a}
+/* top bar: no boxes around the clock or the toggles */
+.ex-clock {border:0;background:none;color:var(--text);font-size:17px;min-width:19ch}
+.ex-segment {padding:0;gap:2px;border:0;background:none}
+.exhibition .ex-segment button {min-height:34px;padding:4px 10px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted)}
+.exhibition .ex-segment button:hover {background:none;color:var(--text)}
+.exhibition .ex-segment button[aria-pressed=true] {background:none;border:0;border-bottom:2px solid var(--text);color:#fff;font-weight:600}
+.exhibition #exSave.is-dirty {border-color:var(--warn);color:var(--warn)}
+.exhibition #exSave.is-dirty::after {width:6px;height:6px;background:var(--warn)}
+/* left menu: words only */
+.ex-body {grid-template-columns:120px minmax(0,1fr)}
+.ex-tabs {padding:16px 0;gap:2px;border-right:1px solid var(--line)}
+.exhibition .ex-tabs button {flex-direction:row;justify-content:flex-start;min-height:40px;padding:6px 18px;font-size:14px;text-align:left;background:none;color:var(--muted)}
+.exhibition .ex-tabs button:hover {background:none;color:var(--text)}
+.exhibition .ex-tabs [aria-selected=true] {background:none;color:#fff;font-weight:600}
+.exhibition .ex-tabs [aria-selected=true]::before {left:0;top:8px;bottom:8px;width:3px;background:#fff}
+/* status: words, coloured only when something is wrong */
+.ex-statusbar {font-size:13px}
+.ex-status [data-dot]::before {display:none}
+.ex-status [data-ok=no] strong {color:var(--danger)}
+.ex-status [data-ok=warn] strong {color:var(--warn)}
+.ex-status [data-ok=yes] strong {color:var(--text)}
+.ex-confirm {background:var(--surface-2);border:1px solid var(--text);border-top:3px solid var(--warn)}
+/* no cards: sections stand on spacing and headings */
+.ex-main {padding:24px 32px}
+.ex-card,.ex-monitor,.ex-timeline-editor,.exhibition .ex-embedded .setting-section,
+.ex-performance-workspace.is-auto .daw-inspector,.exhibition .daw-inspector {border:0;background:none;padding:0}
+.ex-card {margin:0 0 36px}
+.ex-card-heading {margin-bottom:14px}
+.ex-setup-grid {gap:56px}
+.ex-test-card {margin-top:12px}
+.ex-performance-workspace {gap:40px}
+.exhibition .ex-embedded .setting-section {margin:0 0 36px}
+.exhibition .ex-embedded .setting-section h3 {margin-bottom:14px}
+.ex-volume-limit,.ex-strikes,#exAutoTimeline,.exhibition #exSpeed,.ex-live-values {border-top:0}
+.exhibition #exSpeed {margin-top:28px;padding-top:0}
+.ex-strikes {margin-top:28px;padding-top:0}
+.ex-live-values {padding-top:20px}
+.exhibition #exMonitorLights .led {background:var(--well);border-color:#4a4a4a}
+.exhibition #exMonitorLights .sound-indicator.active {background:var(--text);border-color:var(--text);color:#111}
+.exhibition .ex-embedded output {background:transparent;padding:0;font-family:var(--mono);color:var(--text)}
+.exhibition .test-light {border:0;border-bottom:1px solid var(--line-strong)}
+.ex-retired {position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:24px;background:#121212;color:#f0f0f0;font:15px "Yu Gothic UI","Segoe UI",system-ui,sans-serif;text-align:center}

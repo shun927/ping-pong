@@ -1,0 +1,10 @@
+﻿Reference,Quantity,Manufacturer_or_fit,MPN,Note
+U1,1,Seeed Studio,XIAO ESP32S3,official STEP
+U2 U3,2,Adafruit,5648,official STEP
+R1 R2,2,FAITHFUL LINK,CF25J220RB,125221 / dimensional model
+C1,1,Rubycon,16PX47MEFC5X11,110270 / dimensional model
+F1,1,Bourns,MF-R050,112628 / dimensional model
+Carrier,1,AZ,AZ0526,"104303 / single-sided carrier, NOT fab data"
+U1 socket,2,Use compatible 8.5mm socket,FH-1x7SG/RH,104285 / standard KiCad connector model
+U2 U3 socket,2,Use compatible 8.5mm socket,FH-1x4SG/RH,110099 / standard KiCad connector model
+Male header,22,Use supplied header or compatible 2.54mm,1x7 twice + 1x4 twice,"Standard geometry, cut/form and verify mating; 22 positions total"

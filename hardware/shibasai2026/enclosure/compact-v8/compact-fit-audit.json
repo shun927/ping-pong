@@ -1,0 +1,42 @@
+{
+  "document": "中央S3_104303_小型_USB直結_v8 v1",
+  "body_mm": [
+    110,
+    100,
+    37
+  ],
+  "total_with_lid_mm": [
+    110,
+    100,
+    40
+  ],
+  "PCB_bounds_mm": [
+    [
+      4.5,
+      19,
+      11
+    ],
+    [
+      84.5,
+      69,
+      12.6
+    ]
+  ],
+  "USB_center_YZ_mm": [
+    42.73,
+    25.95
+  ],
+  "port_centres_X_mm": [
+    25,
+    55,
+    85
+  ],
+  "port_center_Z_mm": 21,
+  "USB_and_port_probes": "PASS",
+  "physical_reference_body_count": 108,
+  "collision_pairs_checked": 436,
+  "collisions": [],
+  "rear_connector_reserve": "Nominal D24 x depth20mm around each MIC, D16 x depth20mm around DC; these are clearance assumptions, not verified connector CAD",
+  "physical_fit": "NOT TESTED",
+  "limitations": "Actual MIC/DC backshell, nut wrench access, cable bends and soldered wires are not dimensionally verified. Reference wires are illustrative, not a complete interference check."
+}

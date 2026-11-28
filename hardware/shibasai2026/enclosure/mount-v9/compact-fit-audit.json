@@ -1,0 +1,57 @@
+{
+  "document": "中央S3_104303_基板ねじ固定_v9 v1",
+  "body_mm": [
+    110,
+    100,
+    37
+  ],
+  "total_with_lid_mm": [
+    110,
+    100,
+    40
+  ],
+  "PCB_bounds_mm": [
+    [
+      4.5,
+      19,
+      11
+    ],
+    [
+      84.5,
+      69,
+      12.6
+    ]
+  ],
+  "USB_center_YZ_mm": [
+    42.73,
+    25.95
+  ],
+  "port_centres_X_mm": [
+    25,
+    55,
+    85
+  ],
+  "port_center_Z_mm": 21,
+  "USB_and_port_probes": "PASS",
+  "physical_reference_body_count": 108,
+  "collision_pairs_checked": 654,
+  "collisions": [],
+  "rear_connector_reserve": "Nominal D24 x depth20mm around each MIC, D16 x depth20mm around DC; these are clearance assumptions, not verified connector CAD",
+  "physical_fit": "NOT TESTED",
+  "limitations": "Actual MIC/DC backshell, nut wrench access, cable bends and soldered wires are not dimensionally verified. Reference wires are illustrative, not a complete interference check.",
+  "mount_centres_TRIAL_mm": [
+    [
+      7.7,
+      44
+    ],
+    [
+      81.36,
+      44
+    ]
+  ],
+  "hole_pitch_inferred_not_measured_mm": 73.66,
+  "mounting_method": "Two P-type 3x8 screws through PCB with nylon 3.2x7x0.5 washers into integral printed bosses",
+  "W8_route_changed": true,
+  "mount_dimensions_verified": false,
+  "screw_thread_boss_interference": "Intentional self-tapping thread envelope, excluded from clash test"
+}

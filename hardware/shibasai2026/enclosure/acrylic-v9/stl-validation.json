@@ -1,0 +1,13 @@
+[
+  {
+    "file": "02_LED_deck_UNCUT100_STEPPED_PRINT_TWO.stl",
+    "triangles": 732,
+    "size_mm": [
+      116.0,
+      116.0,
+      7.0
+    ],
+    "closed_edges": true,
+    "volume_mm3": 45534.9
+  }
+]

@@ -1,0 +1,180 @@
+/* Timeline editor (DAW). Colours come from the .exhibition tokens in exhibition.css. */
+.exhibition .daw-editor {--daw-label:128px;--lane-grid:#222;padding:0;min-width:0;border-radius:var(--radius);overflow:hidden}
+.daw-toolbar {position:relative;display:flex;align-items:center;gap:8px;padding:6px 10px;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--surface);font-size:12px}
+.exhibition .daw-editor button,.exhibition .daw-inspector button {min-height:30px;padding:4px 10px;font-size:12px}
+.daw-tools {display:inline-flex;padding:2px;gap:2px;background:var(--well);border:1px solid var(--line);border-radius:var(--radius)}
+.exhibition .daw-tools button {border:0;background:transparent;color:var(--muted);min-height:26px}
+.exhibition .daw-tools [aria-pressed=true] {background:var(--surface-3);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.daw-toolbar>label {display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.exhibition .daw-toolbar select {min-height:30px;padding:2px 6px;font-size:12px}
+.daw-spacer {flex:1}
+.daw-file-menu summary {cursor:pointer;padding:4px 8px;border-radius:var(--radius-sm);color:var(--text-2)}
+.daw-file-menu summary:hover {background:var(--surface-2)}
+.daw-file-menu>div {display:grid;position:absolute;z-index:5;right:8px;top:100%;background:var(--surface-2);padding:6px;border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:0 10px 28px #000a;min-width:160px;gap:4px}
+.daw-scroll {overflow:auto;max-height:540px;scrollbar-gutter:stable;background:var(--well);overscroll-behavior:contain}
+.daw-canvas {min-width:100%;position:relative}
+.daw-ruler-row,.daw-track-row {display:grid;grid-template-columns:var(--daw-label) minmax(0,1fr)}
+.daw-track-row {grid-template-rows:minmax(0,1fr)}
+.daw-ruler-row {position:sticky;top:0;z-index:3;height:32px;background:var(--surface);border-bottom:1px solid var(--line-strong)}
+.daw-ruler-row>span {position:sticky;left:0;z-index:2;background:var(--surface);padding:6px 12px;color:var(--muted);font-size:11px;border-right:1px solid var(--line)}
+.daw-ruler {position:relative;margin:0 12px;cursor:crosshair}
+.daw-ruler>span {position:absolute;top:4px;transform:translateX(-50%);font:10px var(--mono);color:var(--text-2);pointer-events:none}
+.daw-ruler>span:first-child {transform:none}
+.daw-ruler>span:nth-child(9) {transform:translateX(-100%)}
+.daw-loop-region {position:absolute;height:4px;bottom:2px;background:var(--accent);opacity:.75}
+/* Small handles below the time labels, so 00:00 stays readable. */
+.exhibition .daw-loop-region>button {position:absolute;bottom:-2px;min-height:0;height:12px;width:10px;padding:0;border:0;background:var(--accent);border-radius:2px;cursor:ew-resize;touch-action:none}
+.daw-loop-region>button:first-child {left:-5px}
+.daw-loop-region>button:last-child {right:-5px}
+.daw-track-row {position:relative;height:54px;border-bottom:1px solid var(--line)}
+.daw-track-label {position:sticky;left:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:6px 12px;background:var(--surface);border-right:1px solid var(--line);font-size:12px;line-height:1.3;min-width:0;color:var(--text-2)}
+.daw-track-label output {font:11px var(--mono);color:var(--accent-strong)}
+.daw-track-label small {font-size:9px;color:var(--muted);line-height:1.3}
+.daw-lane {--track-color:#f2f2f2;position:relative;min-width:0;min-height:0;padding:0 12px}
+.daw-track-row svg {display:block;width:100%;height:100%;overflow:visible;touch-action:none;cursor:crosshair;background:repeating-linear-gradient(to right,transparent 0,transparent calc(12.5% - 1px),var(--lane-grid) calc(12.5% - 1px),var(--lane-grid) 12.5%)}
+.daw-overlay {position:absolute;inset:0 12px;pointer-events:none}
+.daw-track-row path {stroke:var(--track-color);stroke-width:1.75;fill:none;vector-effect:non-scaling-stroke;pointer-events:none}
+.daw-block {fill:#2c2c2c;stroke:var(--bg);stroke-width:1;vector-effect:non-scaling-stroke}
+.daw-block.off {fill:var(--bg);stroke:#3a3a3a}
+.daw-block-name {position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;font-size:12px;color:var(--text)}
+.daw-point,.daw-switch,.daw-note {cursor:grab;outline:none}
+/* Points are HTML so they stay round however tall the lane is. */
+.daw-point,.daw-switch {position:absolute;pointer-events:auto;touch-action:none;box-sizing:border-box}
+.daw-point {width:24px;height:24px;transform:translate(-50%,-50%)}
+.daw-point::after {content:'';position:absolute;inset:7px;border-radius:50%;background:var(--well);border:2px solid var(--track-color)}
+.daw-switch {top:0;bottom:0;width:14px;transform:translateX(-50%)}
+.daw-switch::after {content:'';position:absolute;top:3px;bottom:3px;left:5px;width:4px;border-radius:2px;background:#7f94a2}
+.daw-point.selected::after,.daw-point:focus-visible::after,.daw-switch.selected::after,.daw-switch:focus-visible::after {background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.daw-point:hover::after,.daw-switch:hover::after {border-color:#fff;background:#4a5862}
+.daw-note>rect:not(.daw-hit) {fill:#a8c5d8;stroke:var(--well);stroke-width:1;vector-effect:non-scaling-stroke}
+.daw-note.selected>rect:not(.daw-hit),.daw-note:focus>rect:not(.daw-hit) {fill:var(--accent);stroke:var(--accent)}
+.daw-hit {fill:transparent;stroke:none}
+.daw-playhead {stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
+/* Same columns as the tracks so the thumb sits on the playhead. */
+.daw-seek-row {display:grid;grid-template-columns:var(--daw-label) minmax(0,1fr);align-items:center;background:var(--surface);font-size:11px;border-top:1px solid var(--line-strong)}
+.daw-seek-row>span {position:sticky;left:0;z-index:2;padding:4px 12px;background:var(--surface);color:var(--muted);border-right:1px solid var(--line);align-self:stretch;display:flex;align-items:center}
+.daw-seek-lane {padding:0 12px;min-width:0}
+/* The thumb centre travels inside the track by half its width (9px); widen the input so it spans the lane exactly. */
+.exhibition .daw-seek-lane input {display:block;width:calc(100% + 18px);margin:0 -9px;min-width:0}
+.daw-menu {position:fixed;z-index:30;min-width:200px;padding:6px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:0 14px 36px #000b}
+.daw-menu p {margin:4px 10px!important;font-size:11px!important;color:var(--muted)!important}
+.daw-menu hr {border:0;border-top:1px solid var(--line);margin:6px 2px}
+.exhibition .daw-menu button {display:flex;justify-content:flex-start;width:100%;min-height:30px;padding:5px 10px 5px 28px;text-align:left;border:0;background:transparent;font-size:13px;position:relative}
+.exhibition .daw-menu button:hover,.exhibition .daw-menu button:focus-visible {background:var(--surface-3);outline:none}
+.daw-menu [aria-checked=true]::before {content:'✓';position:absolute;left:10px;color:var(--accent)}
+.exhibition .daw-menu [data-menu=delete] {color:#ffb3ba}
+.exhibition .daw-inspector {text-align:left;margin:14px 0 0;padding:14px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+.daw-inspector>h3,.daw-inspector-heading {margin-bottom:12px!important}
+.daw-inspector-heading {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.daw-inspector-heading>span {display:flex;gap:6px}
+.daw-inspector>label,.daw-inspector-grid label {display:grid;gap:6px;font-size:12px;color:var(--text-2);margin:10px 0}
+.exhibition .daw-inspector input:not([type=checkbox]),.exhibition .daw-inspector select {width:100%;min-height:32px;box-sizing:border-box;background:var(--well);color:var(--text);border:1px solid var(--line-strong);border-radius:var(--radius-sm);font:13px var(--font);padding:4px 8px;letter-spacing:0}
+.daw-inspector-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.daw-inspector .daw-check {display:flex;align-items:center;gap:8px}
+.ex-light-levels>label {display:flex;gap:16px;align-items:center;max-width:600px;margin-top:12px}
+.ex-light-levels input {flex:1;min-width:0}
+.ex-light-levels output {width:44px;font-variant-numeric:tabular-nums;text-align:right;font-family:var(--mono)}
+.ex-performance-workspace.is-auto {grid-template-columns:minmax(0,1fr) 320px;align-items:start;gap:14px}
+.ex-side-column {display:contents}
+.ex-performance-workspace.is-auto .ex-side-column {display:block;order:2}
+.ex-performance-workspace.is-auto .ex-monitor {padding:14px;min-height:0;position:static}
+.ex-performance-workspace.is-auto .daw-inspector {padding:14px;margin:12px 0 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.ex-performance-workspace.is-auto #exMonitorLights .led-container {padding:0 0 12px;gap:20px;justify-content:space-around}
+.ex-performance-workspace.is-auto #exMonitorLights .led-box {display:flex;align-items:center;justify-content:center;gap:10px}
+.ex-performance-workspace.is-auto #exMonitorLights .led-label {margin:0;font-size:12px}
+.ex-performance-workspace.is-auto #exMonitorLights .led {width:40px;height:40px;margin:0}
+.ex-performance-workspace.is-auto #exMonitorLights .sound-indicator {width:28px;margin:0;padding:2px}
+.ex-performance-workspace.is-auto .ex-live-values {grid-template-columns:1fr 1fr;padding-top:12px;gap:12px}
+.ex-performance-workspace.is-auto .ex-live-values dd {font-size:15px}
+.ex-performance-workspace.is-auto #exAutoTimeline {margin-top:12px;padding-top:8px}
+.ex-performance-workspace.is-auto #exModeStatus {font-size:12px;margin:0;color:var(--muted)}
+.ex-performance-workspace.is-auto #exAutoProgress {display:none}
+.led.on {opacity:var(--light-level,1)}
+@media(max-width:1100px){
+ .ex-performance-workspace.is-auto {grid-template-columns:minmax(0,1fr) 260px}
+ .daw-toolbar {gap:6px}
+}
+@media(max-width:1000px){
+ .ex-performance-workspace.is-auto {display:flex;flex-direction:column;gap:14px}
+ .ex-performance-workspace.is-auto .ex-side-column {display:contents}
+ .ex-performance-workspace.is-auto .ex-monitor {order:-1;width:100%;box-sizing:border-box}
+ .ex-performance-workspace.is-auto #exAutoSettings,.ex-performance-workspace.is-auto .ex-control-column,.ex-performance-workspace.is-auto #exSoundCard {order:2;width:100%;box-sizing:border-box;margin:0}
+ .ex-performance-workspace.is-auto .ex-live-values {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .daw-scroll {max-height:470px}
+ .exhibition .daw-editor {--daw-label:88px}
+ .daw-track-label {padding:6px 8px;font-size:11px}
+ .daw-track-label small {display:none}
+ .daw-track-row {height:48px}
+ .daw-block-name {font-size:10px}
+}
+/* 自動の演奏画面：ページをスクロールさせず、全トラックと設定を一画面に収める */
+@media(min-width:1001px){
+ .exhibition.is-auto-mode .ex-main:has(#exPaneperform:not([hidden])) {display:flex;flex-direction:column;overflow:hidden}
+ .exhibition.is-auto-mode #exPaneperform:not([hidden]) {flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
+ .exhibition.is-auto-mode .ex-performance-workspace {flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+ .exhibition.is-auto-mode .ex-control-column {display:flex;flex-direction:column;min-height:0}
+ .exhibition.is-auto-mode #exTimelineEditor {flex:1;min-height:0;display:flex;flex-direction:column;margin:0}
+ .exhibition.is-auto-mode .daw-scroll {flex:1;min-height:0;max-height:none;overflow:auto hidden;scrollbar-gutter:auto}
+ .exhibition.is-auto-mode .daw-canvas {height:100%;display:flex;flex-direction:column}
+ .exhibition.is-auto-mode .daw-ruler-row {flex:none}
+ .exhibition.is-auto-mode .daw-rows {flex:1;min-height:0;display:flex;flex-direction:column}
+ .exhibition.is-auto-mode .daw-track-row {flex:1 1 0;height:auto;min-height:0}
+ /* 一打が無いトラックは細くして、他のトラックに高さを回す */
+ .exhibition.is-auto-mode .daw-note-row.is-empty {flex-grow:.5}
+ /* 再生／停止だけのトラックも細く */
+ .exhibition.is-auto-mode .daw-track-row:is([data-row=rally],[data-row=lights]) {flex-grow:.6}
+ .exhibition.is-auto-mode .daw-track-label {flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:0 10px}
+ .exhibition.is-auto-mode .daw-track-label small {display:none}
+ .exhibition.is-auto-mode .daw-seek-row {flex:none}
+ .exhibition.is-auto-mode .daw-seek-lane input {height:28px}
+ .exhibition.is-auto-mode .ex-performance-workspace.is-auto .ex-side-column {min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+ .exhibition.is-auto-mode .ex-side-column>* {flex:none;margin:0;order:0}
+ /* 現在値は各トラック名の横に出ているので、ここでは光と進行だけを残す */
+ .exhibition.is-auto-mode .ex-performance-workspace.is-auto .ex-live-values {display:none}
+ .exhibition.is-auto-mode .ex-performance-workspace.is-auto #exAutoTimeline {margin-top:0;padding-top:8px}
+ .exhibition.is-auto-mode .ex-performance-workspace.is-auto .daw-inspector {margin:0}
+ .exhibition.is-auto-mode .daw-inspector>h3,.exhibition.is-auto-mode .daw-inspector-heading {margin-bottom:8px!important}
+ .exhibition.is-auto-mode .daw-inspector>label,.exhibition.is-auto-mode .daw-inspector-grid label {grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:8px;margin:8px 0}
+ .exhibition.is-auto-mode .daw-inspector-grid {gap:10px}
+ .exhibition.is-auto-mode .daw-inspector-grid label {grid-template-columns:auto minmax(0,1fr)}
+ .exhibition.is-auto-mode .daw-inspector .daw-check {margin:8px 0}
+ .exhibition.is-auto-mode #exSoundCard .ex-card-heading {margin-bottom:10px}
+}
+
+/* ---- 白黒：点は光と同じ四角、線は白 ---- */
+.daw-point::after {inset:8px;background:#000;border:1.5px solid #fff}
+.daw-point.selected::after,.daw-point:focus-visible::after {background:#fff;border-color:#fff}
+.daw-point:hover::after {background:#7a7a7a;border-color:#fff}
+.daw-switch::after {left:6px;width:2px;background:#fff}
+.daw-switch.selected::after,.daw-switch:focus-visible::after {left:5px;width:4px;background:#fff}
+.daw-switch:hover::after {background:#bdbdbd}
+.daw-note>rect:not(.daw-hit) {fill:#f2f2f2}
+.daw-note.selected>rect:not(.daw-hit),.daw-note:focus>rect:not(.daw-hit) {fill:#fff;stroke:#fff}
+.daw-loop-region {background:#fff;opacity:1;height:2px;bottom:3px}
+.exhibition .daw-loop-region>button {background:#fff;width:6px;height:10px}
+.daw-loop-region>button:first-child {left:-3px}
+.daw-loop-region>button:last-child {right:-3px}
+.daw-track-label output {color:#fff}
+.exhibition .daw-menu {background:#000;border-color:#4a4a4a}
+.exhibition .daw-menu button:hover,.exhibition .daw-menu button:focus-visible {background:#fff;color:#000}
+.exhibition .daw-menu button:hover::before,.exhibition .daw-menu button:focus-visible::before {color:#000}
+.exhibition .daw-menu [data-menu=delete] {color:var(--danger)}
+.exhibition .daw-menu [data-menu=delete]:hover {background:var(--danger);color:#000}
+.daw-file-menu>div {background:#000}
+/* ---- 見え方：枠で囲まない。点の状態は塗りで示す ---- */
+.daw-scroll,.daw-ruler-row,.daw-ruler-row>span,.daw-track-label,.daw-toolbar,.daw-seek-row,.daw-seek-row>span {background:var(--bg)}
+.daw-toolbar {padding:0 0 10px;border-bottom:1px solid var(--line)}
+.daw-tools {border:0;background:none;padding:0}
+.exhibition .daw-tools button {border:0;border-bottom:2px solid transparent;color:var(--muted)}
+.exhibition .daw-tools [aria-pressed=true] {background:none;border:0;border-bottom:2px solid var(--text);color:#fff;font-weight:600}
+.daw-track-label {font-size:13px;color:var(--text-2)}
+.daw-track-label output {font-size:12px}
+.daw-point::after {background:var(--bg)}
+.daw-menu,.exhibition .daw-menu {background:var(--surface-2)}
+.daw-file-menu>div {background:var(--surface-2)}
+.exhibition .daw-menu button:hover,.exhibition .daw-menu button:focus-visible {background:var(--surface-3);color:#fff}
+.exhibition .daw-menu button:hover::before,.exhibition .daw-menu button:focus-visible::before {color:#fff}
+.exhibition.is-auto-mode .ex-performance-workspace.is-auto .ex-side-column {gap:32px}
+.ex-performance-workspace.is-auto .daw-inspector,.ex-performance-workspace.is-auto .ex-monitor {border:0;padding:0;background:none}

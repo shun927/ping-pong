@@ -1,0 +1,290 @@
+[
+  {
+    "file": "01_TRIAL_connector.3mf",
+    "source": "hardware\\shibasai2026\\enclosure\\connector-v10\\08_Connector_cutout_fit_TRIAL.stl",
+    "source_sha256": "dbc860ac8457717306cabf6e297ad4ec0c6152fc5a78b26216a0ead009e21650",
+    "print_count": 1,
+    "source_size_mm": [
+      110.0,
+      72.0,
+      2.4
+    ],
+    "print_size_mm": [
+      110.0,
+      2.4,
+      72.0
+    ],
+    "upright": true,
+    "support": true,
+    "triangles": 720,
+    "closed_edges": true,
+    "volume_mm3": 17122.64,
+    "bounds_mm": [
+      [
+        55.0,
+        108.80000007152557,
+        0.0
+      ],
+      [
+        165.0,
+        111.19999992847443,
+        72.0
+      ]
+    ],
+    "archive_xml_json_valid": true,
+    "slicer_open_verified": false,
+    "sliced": false
+  },
+  {
+    "file": "02_TRIAL_USB.3mf",
+    "source": "hardware\\shibasai2026\\enclosure\\compact-v8\\05_USB_fit_coupon_TRIAL.stl",
+    "source_sha256": "54b12d199edbefec4511b01c9b391dbce4b83fe074ab86b80e8e0e381a2ed821",
+    "print_count": 1,
+    "source_size_mm": [
+      50.0,
+      36.0,
+      2.4
+    ],
+    "print_size_mm": [
+      50.0,
+      2.4,
+      36.0
+    ],
+    "upright": true,
+    "support": true,
+    "triangles": 32,
+    "closed_edges": true,
+    "volume_mm3": 3859.2,
+    "bounds_mm": [
+      [
+        85.0,
+        108.80000007152557,
+        0.0
+      ],
+      [
+        135.0,
+        111.19999992847443,
+        36.0
+      ]
+    ],
+    "archive_xml_json_valid": true,
+    "slicer_open_verified": false,
+    "sliced": false
+  },
+  {
+    "file": "03_TRIAL_LED_seat.3mf",
+    "source": "hardware\\shibasai2026\\enclosure\\06_OS2020_fit_coupon_TRIAL.stl",
+    "source_sha256": "2f6f1e665623d17341a196636b32a6dbdd7c892f719f9e7a9d948d58e6dab0a0",
+    "print_count": 1,
+    "source_size_mm": [
+      100.0,
+      36.0,
+      3.0
+    ],
+    "print_size_mm": [
+      100.0,
+      36.0,
+      3.0
+    ],
+    "upright": false,
+    "support": false,
+    "triangles": 972,
+    "closed_edges": true,
+    "volume_mm3": 10033.33,
+    "bounds_mm": [
+      [
+        60.0,
+        92.0,
+        0.0
+      ],
+      [
+        160.0,
+        128.0,
+        3.0
+      ]
+    ],
+    "archive_xml_json_valid": true,
+    "slicer_open_verified": false,
+    "sliced": false
+  },
+  {
+    "file": "04_TRIAL_PCB_mount.3mf",
+    "source": "hardware\\shibasai2026\\enclosure\\mount-v9\\07_PCB_mount_fit_coupon_TRIAL.stl",
+    "source_sha256": "eecf83d689267f5d9ecec5dc5de1d26b87b94d0bf64f253360273dd7e4d75156",
+    "print_count": 1,
+    "source_size_mm": [
+      84.0,
+      12.0,
+      11.0
+    ],
+    "print_size_mm": [
+      84.0,
+      12.0,
+      11.0
+    ],
+    "upright": false,
+    "support": false,
+    "triangles": 316,
+    "closed_edges": true,
+    "volume_mm3": 3404.05,
+    "bounds_mm": [
+      [
+        68.0,
+        104.0,
+        0.0
+      ],
+      [
+        152.0,
+        116.0,
+        11.0
+      ]
+    ],
+    "archive_xml_json_valid": true,
+    "slicer_open_verified": false,
+    "sliced": false
+  },
+  {
+    "file": "05_Control_body.3mf",
+    "source": "hardware\\shibasai2026\\enclosure\\connector-v10\\01_Control_body_USB_DIRECT_TRIAL.stl",
+    "source_sha256": "5f1da686270b07876c9a57c99e035de8cfed210b4d7ec60d6c348a0bbb5cdbce",
+    "print_count": 1,
+    "source_size_mm": [
+      110.0,
+      100.0,
+      37.0
+    ],
+    "print_size_mm": [
+      110.0,
+      100.0,
+      37.0
+    ],
+    "upright": false,
+    "support": true,
+    "triangles": 1596,
+    "closed_edges": true,
+    "volume_mm3": 72644.57,
+    "bounds_mm": [
+      [
+        55.0,
+        60.0,
+        0.0
+      ],
+      [
+        165.0,
+        160.0,
+        37.0
+      ]
+    ],
+    "archive_xml_json_valid": true,
+    "slicer_open_verified": false,
+    "sliced": false
+  },
+  {
+    "file": "06_Control_lid.3mf",
+    "source": "hardware\\shibasai2026\\enclosure\\mount-v9\\02_Control_lid.stl",
+    "source_sha256": "be5b16b6b40b9e14f68a146a4e9b7556b9fb39b6e815ef8daa4e7d33df9f6d3e",
+    "print_count": 1,
+    "source_size_mm": [
+      110.0,
+      100.0,
+      3.0
+    ],
+    "print_size_mm": [
+      110.0,
+      100.0,
+      3.0
+    ],
+    "upright": false,
+    "support": false,
+    "triangles": 300,
+    "closed_edges": true,
+    "volume_mm3": 32905.67,
+    "bounds_mm": [
+      [
+        55.0,
+        60.0,
+        0.0
+      ],
+      [
+        165.0,
+        160.0,
+        3.0
+      ]
+    ],
+    "archive_xml_json_valid": true,
+    "slicer_open_verified": false,
+    "sliced": false
+  },
+  {
+    "file": "07_Cube_base_PRINT_TWICE.3mf",
+    "source": "hardware\\shibasai2026\\enclosure\\connector-v10\\01_Cube_base_DIRECT_TRIAL_PRINT_TWO.stl",
+    "source_sha256": "0e421e613fd8ddc0229772e7c4c50e53c20a6065dc0f24cc9049e1aadec81ab5",
+    "print_count": 2,
+    "source_size_mm": [
+      116.0,
+      116.0,
+      32.0
+    ],
+    "print_size_mm": [
+      116.0,
+      116.0,
+      32.0
+    ],
+    "upright": false,
+    "support": true,
+    "triangles": 632,
+    "closed_edges": true,
+    "volume_mm3": 75132.11,
+    "bounds_mm": [
+      [
+        52.0,
+        52.0,
+        0.0
+      ],
+      [
+        168.0,
+        168.0,
+        32.0
+      ]
+    ],
+    "archive_xml_json_valid": true,
+    "slicer_open_verified": false,
+    "sliced": false
+  },
+  {
+    "file": "08_LED_deck_PRINT_TWICE.3mf",
+    "source": "hardware\\shibasai2026\\enclosure\\acrylic-v9\\02_LED_deck_UNCUT100_STEPPED_PRINT_TWO.stl",
+    "source_sha256": "0e98b63bbaa9d9eaa56d7c1a64ff9811556f29f3aa54d4ca20cf24121b550b8c",
+    "print_count": 2,
+    "source_size_mm": [
+      116.0,
+      116.0,
+      7.0
+    ],
+    "print_size_mm": [
+      116.0,
+      116.0,
+      7.0
+    ],
+    "upright": false,
+    "support": false,
+    "triangles": 732,
+    "closed_edges": true,
+    "volume_mm3": 45534.9,
+    "bounds_mm": [
+      [
+        52.0,
+        52.0,
+        0.0
+      ],
+      [
+        168.0,
+        168.0,
+        7.0
+      ]
+    ],
+    "archive_xml_json_valid": true,
+    "slicer_open_verified": false,
+    "sliced": false
+  }
+]

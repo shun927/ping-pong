@@ -1,0 +1,12 @@
+{
+  "board": "104303 AZ0526",
+  "revision": 2,
+  "factory_groups": 64,
+  "holes_in_connectivity_model": 420,
+  "added_insulated_jumpers": 9,
+  "net_connectivity": "PASS",
+  "2D_component_lead_overlap": "NONE",
+  "route_through_other_solder_joint": "NONE",
+  "bottom_power_rails": "UNUSED",
+  "scope": "Logical factory copper + nine jumpers, approximate 2D envelopes. Not physical fit, drilling template or electrical test."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "shibasai2026",
+  "name": "芝祭2026版",
+  "event_dates": ["2026-10-31", "2026-11-01"],
+  "status": "in-development",
+  "software_frozen": false,
+  "path_base": "repository-root",
+  "version_paths": {
+    "documents": "docs/shibasai2026",
+    "hardware": "hardware/shibasai2026",
+    "outputs": "output/shibasai2026"
+  },
+  "shared_paths": {
+    "web": "web",
+    "launcher": "standalone/pc_web",
+    "lighting_firmware": "firmware/wired_lights",
+    "controller_operations": "docs/CONTROLLER_OPERATIONS.md"
+  }
+}

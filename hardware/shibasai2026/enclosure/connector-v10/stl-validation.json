@@ -1,0 +1,35 @@
+[
+  {
+    "file": "01_Control_body_USB_DIRECT_TRIAL.stl",
+    "triangles": 1596,
+    "size_mm": [
+      110.0,
+      100.0,
+      37.0
+    ],
+    "closed_edges": true,
+    "volume_mm3": 72644.62
+  },
+  {
+    "file": "01_Cube_base_DIRECT_TRIAL_PRINT_TWO.stl",
+    "triangles": 632,
+    "size_mm": [
+      116.0,
+      116.0,
+      32.0
+    ],
+    "closed_edges": true,
+    "volume_mm3": 75132.1
+  },
+  {
+    "file": "08_Connector_cutout_fit_TRIAL.stl",
+    "triangles": 720,
+    "size_mm": [
+      110.0,
+      72.0,
+      2.4
+    ],
+    "closed_edges": true,
+    "volume_mm3": 17122.64
+  }
+]

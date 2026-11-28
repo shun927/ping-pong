@@ -1,0 +1,8 @@
+{
+  "MIC_hole_probe": "PASS",
+  "reference_body_pairs_checked": 16,
+  "intersections_mm3": [],
+  "MIC_bore_mm": 16.4,
+  "wall_mm": 2.4,
+  "physical_fit": "NOT TESTED"
+}
